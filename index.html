@@ -1,0 +1,2833 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تِكّة ذكاء | Smart Flick - إبراهيم محمود</title>
+    <!-- أيقونة الموقع (Favicon) بشعار لمبة ووميض تِكّة ذكاء -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 230'%3E%3Crect width='260' height='230' rx='56' fill='%23070B19'/%3E%3Cpath d='M92 98C92 75 110 58 132 58' stroke='%23FFA500' stroke-width='9' stroke-linecap='round' fill='none'/%3E%3Cpath d='M148 64L168 42L156 72' fill='%23FFA500'/%3E%3Cpath d='M102 122L116 112L114 128Z' fill='%23FFA500'/%3E%3Cpath d='M98 158C83 145 74 126 74 104C74 71 100 45 132 45C164 45 190 71 190 104C190 126 181 145 166 158C159 164 156 171 155 178H109C108 171 105 164 98 158Z' stroke='%230066FF' stroke-width='13' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Cpath d='M72 152C88 124 112 102 132 92L126 116L188 34C174 74 154 106 132 124L138 100C114 114 92 132 72 152Z' fill='%2300C8FF'/%3E%3Crect x='105' y='187' width='54' height='10' rx='5' fill='%230066FF'/%3E%3Cpath d='M114 204H150C148 213 141 219 132 219C123 219 116 213 114 204Z' fill='%230066FF'/%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 230'%3E%3Crect width='260' height='230' rx='56' fill='%23070B19'/%3E%3Cpath d='M92 98C92 75 110 58 132 58' stroke='%23FFA500' stroke-width='9' stroke-linecap='round' fill='none'/%3E%3Cpath d='M148 64L168 42L156 72' fill='%23FFA500'/%3E%3Cpath d='M102 122L116 112L114 128Z' fill='%23FFA500'/%3E%3Cpath d='M98 158C83 145 74 126 74 104C74 71 100 45 132 45C164 45 190 71 190 104C190 126 181 145 166 158C159 164 156 171 155 178H109C108 171 105 164 98 158Z' stroke='%230066FF' stroke-width='13' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Cpath d='M72 152C88 124 112 102 132 92L126 116L188 34C174 74 154 106 132 124L138 100C114 114 92 132 72 152Z' fill='%2300C8FF'/%3E%3Crect x='105' y='187' width='54' height='10' rx='5' fill='%230066FF'/%3E%3Cpath d='M114 204H150C148 213 141 219 132 219C123 219 116 213 114 204Z' fill='%230066FF'/%3E%3C/svg%3E">
+    <!-- استيراد خط القاهرة (Cairo) و Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        poppins: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        brandBlue: '#0066FF',
+                        brandCyan: '#00C8FF',
+                        brandGold: '#FFA500',
+                        brandDark: '#070B19',
+                        brandCard: '#0F172A',
+                    },
+                    animation: {
+                        'float': 'float 4s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-8px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            overflow-x: hidden;
+            transition: background-color 0.4s ease, color 0.4s ease;
+        }
+
+        /* تأثيرات توهج اللمبة في اللوجو */
+        .bulb-glow-on {
+            filter: drop-shadow(0 0 22px rgba(0, 200, 255, 0.85)) drop-shadow(0 0 42px rgba(255, 165, 0, 0.65));
+            transition: all 0.4s ease-in-out;
+        }
+
+        .bulb-glow-off {
+            filter: grayscale(80%) brightness(0.5);
+            transition: all 0.4s ease-in-out;
+        }
+
+        /* حركة الوميض التلقائي في شاشة البداية */
+        @keyframes smartFlicker {
+            0%, 100% {
+                filter: drop-shadow(0 0 26px rgba(0, 200, 255, 0.95)) drop-shadow(0 0 50px rgba(255, 165, 0, 0.75));
+                opacity: 1;
+            }
+            45% {
+                filter: drop-shadow(0 0 24px rgba(0, 200, 255, 0.9)) drop-shadow(0 0 45px rgba(255, 165, 0, 0.7));
+                opacity: 1;
+            }
+            50% {
+                filter: grayscale(85%) brightness(0.45);
+                opacity: 0.6;
+            }
+            55% {
+                filter: drop-shadow(0 0 28px rgba(0, 200, 255, 1)) drop-shadow(0 0 55px rgba(255, 165, 0, 0.85));
+                opacity: 1;
+            }
+            82% {
+                filter: grayscale(85%) brightness(0.45);
+                opacity: 0.65;
+            }
+            86% {
+                filter: drop-shadow(0 0 25px rgba(0, 200, 255, 0.9));
+                opacity: 1;
+            }
+        }
+
+        .animate-flicker {
+            animation: smartFlicker 2.8s infinite;
+        }
+
+        /* خلفية شبكية تتكيف مع الوضع المشمس والمظلم */
+        .tech-grid-dark {
+            background-image: 
+                linear-gradient(to right, rgba(0, 102, 255, 0.08) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 200, 255, 0.08) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        html:not(.dark) .tech-grid-dark {
+            background-image: 
+                linear-gradient(to right, rgba(0, 102, 255, 0.06) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 160, 220, 0.06) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        /* تخصيص شريط التمرير */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #0066FF;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00C8FF;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 dark:bg-[#070B19] text-slate-900 dark:text-slate-100 tech-grid-dark min-h-screen flex flex-col justify-between selection:bg-brandCyan selection:text-brandDark">
+
+    <!-- إشعار مخصص (بديل alert) -->
+    <div id="toast-container" class="fixed top-5 left-1/2 -translate-x-1/2 z-[100] flex flex-col gap-2 w-11/12 max-w-md pointer-events-none"></div>
+
+    <!-- ========================================================= -->
+    <!-- 1. شاشة البداية التفاعلية وبوابة الدخول (Splash & Gate)  -->
+    <!-- ========================================================= -->
+    <div id="splash-gate" class="fixed inset-0 z-50 bg-slate-100/95 dark:bg-[#050814]/95 backdrop-blur-xl flex flex-col items-center justify-center p-4 overflow-y-auto transition-all duration-700">
+        
+        <!-- زر تبديل الوضع المشمس / المظلم في شاشة البداية -->
+        <div class="fixed top-4 left-4 z-50">
+            <button type="button" onclick="toggleTheme()" class="theme-toggle-btn flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-white dark:bg-brandCard border border-slate-200 dark:border-slate-700 shadow-md text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-200 hover:border-brandCyan transition-all cursor-pointer">
+                <span class="theme-icon text-base">☀️</span>
+                <span class="theme-label">الوضع المشمس</span>
+            </button>
+        </div>
+
+        <!-- إضاءة خلفية ناعمة تتغير مع حالة اللمبة -->
+        <div id="ambient-light" class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 sm:w-[460px] sm:h-[460px] bg-gradient-to-tr from-brandBlue/25 via-brandCyan/20 to-brandGold/20 rounded-full blur-3xl pointer-events-none transition-all duration-500"></div>
+
+        <div class="relative z-10 w-full max-w-md flex flex-col items-center my-auto py-8">
+            
+            <!-- اللوجو التفاعلي (لمبة تنور وتقفل) -->
+            <div class="flex flex-col items-center mb-5 select-none">
+                <button id="interactive-bulb-btn" type="button" title="اضغط لإشعال أو إطفاء اللمبة" class="group relative p-3 rounded-3xl focus:outline-none transition-transform active:scale-95 cursor-pointer">
+                    <!-- SVG مطابق للوجو المرفق -->
+                    <svg id="main-logo-svg" class="w-40 h-44 sm:w-48 sm:h-52 animate-flicker" viewBox="0 0 260 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- القوس الذهبي الداخلي الأيسر -->
+                        <path d="M92 98C92 75 110 58 132 58" stroke="#FFA500" stroke-width="6.5" stroke-linecap="round"/>
+                        <!-- القوس الذهبي العلوي الأيمن -->
+                        <path d="M148 64L168 42L156 72" fill="#FFA500"/>
+                        <!-- المثلث الذهبي الصغير أسفل البرق -->
+                        <path d="M102 122L116 112L114 128Z" fill="#FFA500"/>
+
+                        <!-- جسم اللمبة الأزرق الخارجي -->
+                        <path d="M98 158C83 145 74 126 74 104C74 71 100 45 132 45C164 45 190 71 190 104C190 126 181 145 166 158C159 164 156 171 155 178H109C108 171 105 164 98 158Z" stroke="#0066FF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+
+                        <!-- ومضة البرق السماوية المخترقة للمبة -->
+                        <path d="M72 152C88 124 112 102 132 92L126 116L188 34C174 74 154 106 132 124L138 100C114 114 92 132 72 152Z" fill="#00C8FF" stroke="#00C8FF" stroke-width="3" stroke-linejoin="round"/>
+
+                        <!-- قاعدة اللمبة -->
+                        <rect x="105" y="187" width="54" height="8" rx="4" fill="#0066FF"/>
+                        <path d="M114 202H150C148 211 141 217 132 217C123 217 116 211 114 202Z" fill="#0066FF"/>
+
+                        <!-- النص العربي: تكّة ذكاء (يتغير لونه حسب الوضع المشمس أو المظلم) -->
+                        <text x="130" y="250" text-anchor="middle" class="fill-slate-900 dark:fill-white transition-colors duration-300" font-family="Cairo, sans-serif" font-weight="900" font-size="34" letter-spacing="0.5">تِكَّة ذكاء</text>
+                        <!-- النص الإنجليزي: Smart Flick -->
+                        <text x="130" y="273" text-anchor="middle" class="fill-slate-500 dark:fill-slate-400 transition-colors duration-300" font-family="Poppins, sans-serif" font-weight="600" font-size="18" letter-spacing="1">Smart Flick</text>
+                    </svg>
+                </button>
+                
+                <div class="flex items-center gap-2 mt-1">
+                    <span id="bulb-status-dot" class="w-2.5 h-2.5 rounded-full bg-brandCyan animate-ping"></span>
+                    <p id="bulb-status-text" class="text-xs sm:text-sm text-brandBlue dark:text-brandCyan font-bold">
+                        اللمبة تنور وتقفل • اضغط عليها للتحكم
+                    </p>
+                </div>
+            </div>
+
+            <!-- الخطوة 1: زر الترحيب ودخول البوابة -->
+            <div id="splash-welcome-box" class="w-full text-center space-y-4 transition-all duration-500">
+                <div class="bg-white/90 dark:bg-brandCard/90 border border-slate-200 dark:border-brandBlue/30 rounded-3xl p-6 shadow-xl">
+                    <h1 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white mb-2">مرحباً بك في عالم إبراهيم محمود ⚡</h1>
+                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-5">
+                        منصة <strong class="text-brandBlue dark:text-brandCyan">تِكّة ذكاء | Smart Flick</strong> للبرمجة، الشطرنج، والشرح التعليمي المبسط لتالتة إعدادي.
+                    </p>
+                    <button type="button" onclick="showRegistrationGate()"
+                        class="w-full bg-gradient-to-l from-brandBlue via-brandCyan to-brandBlue bg-[length:200%_auto] hover:bg-right text-white font-extrabold py-3.5 px-6 rounded-2xl shadow-lg shadow-brandBlue/30 transition-all duration-500 flex items-center justify-center gap-2 cursor-pointer active:scale-[0.98]">
+                        <span>دخول الموقع</span>
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- دخول مباشر لإبراهيم -->
+                <button type="button" onclick="openAdminModal()" class="text-xs font-bold text-slate-600 dark:text-brandGold hover:underline cursor-pointer">
+                    دخول إبراهيم محمود (لوحة الإدارة) 🔐
+                </button>
+            </div>
+
+            <!-- الخطوة 2: بطاقة تسجيل الدخول (تطلب الاسم الكامل، البريد، الرقم، والباسورد) -->
+            <div id="login-card" class="hidden w-full bg-white/95 dark:bg-brandCard/95 border border-slate-200 dark:border-brandBlue/30 rounded-3xl p-6 sm:p-8 shadow-2xl backdrop-blur-md transition-all duration-500">
+                <div class="text-center mb-5">
+                    <span class="inline-block px-3 py-1 rounded-full bg-brandBlue/10 dark:bg-brandBlue/20 border border-brandBlue/20 text-brandBlue dark:text-brandCyan text-xs font-bold mb-2">
+                        بوابة الزوار • تِكّة ذكاء
+                    </span>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">سجّل بياناتك للدخول 💡</h2>
+                    <p class="text-slate-500 dark:text-slate-400 text-xs sm:text-sm mt-1">أدخل بياناتك ليتم تسجيل زيارتك في موقع إبراهيم محمود</p>
+                </div>
+
+                <form id="visitor-form" class="space-y-3.5">
+                    <!-- الاسم الكامل -->
+                    <div>
+                        <label for="v-name" class="block text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-300 mb-1">الاسم الكامل <span class="text-brandGold">*</span></label>
+                        <input type="text" id="v-name" required placeholder="اكتب اسمك الثلاثي هنا"
+                            class="w-full bg-slate-50 dark:bg-[#070B19] border border-slate-300 dark:border-slate-700 focus:border-brandBlue dark:focus:border-brandCyan focus:ring-2 focus:ring-brandCyan/20 rounded-2xl px-4 py-2.5 text-sm text-slate-900 dark:text-white placeholder-slate-400 outline-none transition-all">
+                    </div>
+
+                    <!-- البريد الإلكتروني -->
+                    <div>
+                        <label for="v-email" class="block text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-300 mb-1">البريد الإلكتروني <span class="text-brandGold">*</span></label>
+                        <input type="email" id="v-email" required placeholder="example@gmail.com" dir="ltr"
+                            class="w-full bg-slate-50 dark:bg-[#070B19] border border-slate-300 dark:border-slate-700 focus:border-brandBlue dark:focus:border-brandCyan focus:ring-2 focus:ring-brandCyan/20 rounded-2xl px-4 py-2.5 text-sm text-slate-900 dark:text-white placeholder-slate-400 outline-none transition-all text-right">
+                    </div>
+
+                    <!-- رقم الهاتف -->
+                    <div>
+                        <label for="v-phone" class="block text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-300 mb-1">رقم الهاتف <span class="text-brandGold">*</span></label>
+                        <input type="tel" id="v-phone" required placeholder="01xxxxxxxxx" dir="ltr"
+                            class="w-full bg-slate-50 dark:bg-[#070B19] border border-slate-300 dark:border-slate-700 focus:border-brandBlue dark:focus:border-brandCyan focus:ring-2 focus:ring-brandCyan/20 rounded-2xl px-4 py-2.5 text-sm text-slate-900 dark:text-white placeholder-slate-400 outline-none transition-all text-right">
+                    </div>
+
+                    <!-- المادة والسنة الدراسية (حتى 3 إعدادي) -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label for="v-subject" class="block text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-300 mb-1">المادة <span class="text-brandGold">*</span></label>
+                            <select id="v-subject" required
+                                class="w-full bg-slate-50 dark:bg-[#070B19] border border-slate-300 dark:border-slate-700 focus:border-brandBlue dark:focus:border-brandCyan focus:ring-2 focus:ring-brandCyan/20 rounded-2xl px-3.5 py-2.5 text-xs sm:text-sm text-slate-900 dark:text-white outline-none transition-all">
+                                <option value="دراسات">دراسات</option>
+                                <option value="علوم">علوم</option>
+                                <option value="تكنولوجيا المعلومات والاتصالات">تكنولوجيا المعلومات والاتصالات</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="v-grade" class="block text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-300 mb-1">السنة الدراسية <span class="text-brandGold">*</span></label>
+                            <select id="v-grade" required
+                                class="w-full bg-slate-50 dark:bg-[#070B19] border border-slate-300 dark:border-slate-700 focus:border-brandBlue dark:focus:border-brandCyan focus:ring-2 focus:ring-brandCyan/20 rounded-2xl px-3.5 py-2.5 text-xs sm:text-sm text-slate-900 dark:text-white outline-none transition-all">
+                                <option value="1 ابتدائي">1 ابتدائي</option>
+                                <option value="2 ابتدائي">2 ابتدائي</option>
+                                <option value="3 ابتدائي">3 ابتدائي</option>
+                                <option value="4 ابتدائي">4 ابتدائي</option>
+                                <option value="5 ابتدائي">5 ابتدائي</option>
+                                <option value="6 ابتدائي">6 ابتدائي</option>
+                                <option value="1 إعدادي">1 إعدادي</option>
+                                <option value="2 إعدادي">2 إعدادي</option>
+                                <option value="3 إعدادي" selected>3 إعدادي</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- كلمة المرور (الباسورد) -->
+                    <div>
+                        <label for="v-password" class="block text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-300 mb-1">كلمة المرور (الباسورد) <span class="text-brandGold">*</span></label>
+                        <div class="relative">
+                            <input type="password" id="v-password" required minlength="4" placeholder="••••••••"
+                                class="w-full bg-slate-50 dark:bg-[#070B19] border border-slate-300 dark:border-slate-700 focus:border-brandBlue dark:focus:border-brandCyan focus:ring-2 focus:ring-brandCyan/20 rounded-2xl px-4 py-2.5 text-sm text-slate-900 dark:text-white placeholder-slate-400 outline-none transition-all">
+                            <button type="button" id="toggle-pass-btn" class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 dark:text-slate-400 hover:text-brandBlue dark:hover:text-brandCyan text-xs font-bold px-2 py-1 cursor-pointer">
+                                إظهار
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- زر الدخول -->
+                    <button type="submit" id="submit-visitor-btn"
+                        class="w-full mt-2 bg-gradient-to-l from-brandBlue via-brandCyan to-brandBlue bg-[length:200%_auto] hover:bg-right text-white font-extrabold py-3.5 px-6 rounded-2xl shadow-lg shadow-brandBlue/30 transition-all duration-500 flex items-center justify-center gap-2 cursor-pointer active:scale-[0.98]">
+                        <span>تأكيد الدخول إلى الموقع</span>
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                    </button>
+                </form>
+
+                <div class="mt-4 pt-3 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+                    <span>صاحب الموقع؟</span>
+                    <button type="button" onclick="openAdminModal()" class="text-amber-600 dark:text-brandGold hover:underline font-bold flex items-center gap-1 cursor-pointer">
+                        <span>دخول إبراهيم محمود</span>
+                        <span>🔐</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- 2. محتوى الموقع الرئيسي (يظهر بعد تسجيل الدخول)          -->
+    <!-- ========================================================= -->
+    <div id="main-website" class="hidden opacity-0 transition-opacity duration-700 flex-col min-h-screen">
+        
+        <!-- الشريط العلوي (Navbar) -->
+        <header class="sticky top-0 z-40 bg-white/85 dark:bg-[#070B19]/85 backdrop-blur-lg border-b border-slate-200 dark:border-slate-800/80 transition-colors">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-2">
+                <!-- الشعار المصغر -->
+                <a href="#" class="flex items-center gap-2.5 group">
+                    <div class="w-10 h-10 rounded-2xl bg-slate-100 dark:bg-brandCard border border-brandBlue/30 flex items-center justify-center p-1.5 group-hover:shadow-[0_0_15px_rgba(0,200,255,0.4)] transition-all">
+                        <svg class="w-full h-full" viewBox="0 0 260 230" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M92 98C92 75 110 58 132 58" stroke="#FFA500" stroke-width="9" stroke-linecap="round"/>
+                            <path d="M98 158C83 145 74 126 74 104C74 71 100 45 132 45C164 45 190 71 190 104C190 126 181 145 166 158C159 164 156 171 155 178H109C108 171 105 164 98 158Z" stroke="#0066FF" stroke-width="14" stroke-linecap="round"/>
+                            <path d="M72 152C88 124 112 102 132 92L126 116L188 34C174 74 154 106 132 124L138 100C114 114 92 132 72 152Z" fill="#00C8FF"/>
+                            <rect x="105" y="187" width="54" height="10" rx="5" fill="#0066FF"/>
+                            <path d="M114 204H150C148 213 141 219 132 219C123 219 116 213 114 204Z" fill="#0066FF"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-black text-base sm:text-lg text-slate-900 dark:text-white block leading-none">تِكّة ذكاء</span>
+                        <span class="font-poppins text-[11px] text-brandBlue dark:text-brandCyan font-semibold">Smart Flick</span>
+                    </div>
+                </a>
+
+                <!-- الروابط -->
+                <nav class="hidden lg:flex items-center gap-6 text-sm font-bold text-slate-600 dark:text-slate-300">
+                    <a href="#about" class="hover:text-brandBlue dark:hover:text-brandCyan transition-colors">من أنا</a>
+                    <a href="#youtube-channel" class="hover:text-brandBlue dark:hover:text-brandCyan transition-colors">قناتي على يوتيوب</a>
+                    <a href="#hobbies-corner" class="hover:text-brandBlue dark:hover:text-brandCyan transition-colors">الشطرنج والأكواد</a>
+                    <a href="#subscriptions-section" class="hover:text-brandBlue dark:hover:text-brandCyan transition-colors">الاشتراكات</a>
+                    <a href="#contact-section" class="hover:text-brandBlue dark:hover:text-brandCyan transition-colors">تواصل معي</a>
+                </nav>
+
+                <!-- أزرار التحكم: الوضع المشمس/المظلم + لوحة الإدارة -->
+                <div class="flex items-center gap-2">
+                    <!-- زر الوضع المشمس والمظلم -->
+                    <button type="button" onclick="toggleTheme()" title="تبديل الوضع المشمس والمظلم"
+                        class="theme-toggle-btn flex items-center gap-1.5 bg-slate-100 dark:bg-brandCard hover:bg-slate-200 dark:hover:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 px-3 py-2 rounded-2xl text-xs sm:text-sm font-bold transition-all cursor-pointer">
+                        <span class="theme-icon text-base">☀️</span>
+                        <span class="theme-label hidden sm:inline">الوضع المشمس</span>
+                    </button>
+
+                    <!-- زر لوحة تحكم إبراهيم -->
+                    <button type="button" onclick="openAdminModal()"
+                        class="flex items-center gap-1.5 bg-amber-50 dark:bg-brandCard hover:bg-amber-100 dark:hover:bg-brandBlue/20 border border-amber-400/60 dark:border-brandGold/40 text-amber-700 dark:text-brandGold px-3 py-2 rounded-2xl text-xs sm:text-sm font-bold transition-all cursor-pointer shadow-sm">
+                        <span class="w-2 h-2 rounded-full bg-amber-500 dark:bg-brandGold animate-pulse"></span>
+                        <span>لوحة الإدارة</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- شريط تحكم الأدمن السريع (يظهر فقط لإبراهيم عند تسجيل الدخول بالرمز 23102012) -->
+        <div id="admin-quick-bar" class="hidden bg-gradient-to-l from-amber-600 via-amber-500 to-brandGold text-slate-950 py-2 px-4 shadow-md sticky top-[65px] z-30">
+            <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs font-extrabold">
+                <div class="flex items-center gap-2">
+                    <span class="bg-slate-950 text-brandGold px-2 py-0.5 rounded-lg">👑 وضع الأدمن نشط</span>
+                    <span>أهلاً يا إبراهيم! تحكم في كل صفحات الموقع مباشرة:</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5">
+                    <button type="button" onclick="navigateToSitePage('splash')" class="bg-slate-950/15 hover:bg-slate-950/25 px-2.5 py-1 rounded-lg transition-colors cursor-pointer">💡 اللمبة</button>
+                    <button type="button" onclick="navigateToSitePage('gate')" class="bg-slate-950/15 hover:bg-slate-950/25 px-2.5 py-1 rounded-lg transition-colors cursor-pointer">🚪 بوابة الزوار</button>
+                    <button type="button" onclick="navigateToSitePage('hero')" class="bg-slate-950/15 hover:bg-slate-950/25 px-2.5 py-1 rounded-lg transition-colors cursor-pointer">🏠 الرئيسية</button>
+                    <button type="button" onclick="navigateToSitePage('youtube-channel')" class="bg-slate-950/15 hover:bg-slate-950/25 px-2.5 py-1 rounded-lg transition-colors cursor-pointer">▶️ يوتيوب</button>
+                    <button type="button" onclick="navigateToSitePage('about')" class="bg-slate-950/15 hover:bg-slate-950/25 px-2.5 py-1 rounded-lg transition-colors cursor-pointer">👤 من أنا</button>
+                    <button type="button" onclick="navigateToSitePage('hobbies-corner')" class="bg-slate-950/15 hover:bg-slate-950/25 px-2.5 py-1 rounded-lg transition-colors cursor-pointer">♟️ لعبة الشطرنج</button>
+                    <button type="button" onclick="navigateToSitePage('subscriptions-section')" class="bg-slate-950/15 hover:bg-slate-950/25 px-2.5 py-1 rounded-lg transition-colors cursor-pointer">💳 الاشتراكات</button>
+                    <button type="button" onclick="navigateToSitePage('contact-section')" class="bg-slate-950/15 hover:bg-slate-950/25 px-2.5 py-1 rounded-lg transition-colors cursor-pointer">✉️ الرسائل</button>
+                    <button type="button" onclick="openAdminModal()" class="bg-slate-950 text-white hover:bg-slate-800 px-3 py-1 rounded-lg shadow transition-colors cursor-pointer">⚙️ لوحة التحكم</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- شريط الترحيب والإعلان العاجل القابل للتعديل من لوحة الإدارة -->
+        <div class="bg-gradient-to-l from-brandBlue/15 via-brandCyan/10 to-brandGold/15 border-b border-brandBlue/20 py-2.5 px-4">
+            <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+                <div class="flex items-center gap-2">
+                    <span class="text-lg">📢</span>
+                    <p id="site-announcement-text" class="text-slate-700 dark:text-slate-200 font-semibold">
+                        أهلاً بك يا <span id="welcome-visitor-name" class="font-extrabold text-brandBlue dark:text-brandCyan">زائرنا الكريم</span> في موقع <strong class="text-slate-900 dark:text-white">إبراهيم محمود</strong>!
+                    </p>
+                </div>
+                <button type="button" onclick="logoutVisitor()" class="text-slate-500 dark:text-slate-400 hover:text-brandBlue dark:hover:text-white underline text-xs font-semibold cursor-pointer">
+                    تسجيل الخروج / العودة للبوابة
+                </button>
+            </div>
+        </div>
+
+        <!-- المحتوى الرئيسي -->
+        <main class="flex-grow">
+            <!-- 1. القسم التعريفي الرئيسي (Hero Section) -->
+            <section id="hero-section" class="relative py-12 sm:py-20 px-4 overflow-hidden">
+                <div class="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                    
+                    <!-- النص التعريفي -->
+                    <div class="lg:col-span-7 text-center lg:text-right space-y-5">
+                        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brandBlue/10 dark:bg-brandBlue/15 border border-brandBlue/25 text-brandBlue dark:text-brandCyan text-xs sm:text-sm font-bold">
+                            <span>⚡</span>
+                            <span>مؤسس قناة ومنصة تِكّة ذكاء | Smart Flick</span>
+                        </div>
+
+                        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black text-slate-900 dark:text-white leading-tight">
+                            أنا <span class="text-transparent bg-clip-text bg-gradient-to-l from-brandBlue via-brandCyan to-brandGold">إبراهيم محمود</span>
+                        </h1>
+
+                        <p class="text-slate-600 dark:text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                            طالب في <strong class="text-slate-900 dark:text-white">الصف الثالث الإعدادي</strong> بمدرسة <strong class="text-brandBlue dark:text-brandCyan">بدر المباركة الخاصة</strong>. شغوف بعالم <strong class="text-slate-900 dark:text-white">البرمجة</strong> و<strong class="text-slate-900 dark:text-white">الشطرنج</strong>، وصانع محتوى تعليمي على يوتيوب أشرح فيه الدروس والقصص بأسلوب سريع وممتع بدون حشو أو تعقيد!
+                        </p>
+
+                        <!-- بطاقات البيانات الأساسية -->
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+                            <div class="bg-white dark:bg-brandCard/90 border border-slate-200 dark:border-slate-800 rounded-2xl p-3.5 shadow-sm text-center lg:text-right">
+                                <span class="text-[11px] text-slate-500 dark:text-slate-400 block mb-0.5">تاريخ الميلاد</span>
+                                <span class="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white">23 أكتوبر 2012</span>
+                            </div>
+                            <div class="bg-white dark:bg-brandCard/90 border border-slate-200 dark:border-slate-800 rounded-2xl p-3.5 shadow-sm text-center lg:text-right">
+                                <span class="text-[11px] text-slate-500 dark:text-slate-400 block mb-0.5">الصف الدراسي</span>
+                                <span class="text-xs sm:text-sm font-extrabold text-brandBlue dark:text-brandCyan">3 إعدادي (2027)</span>
+                            </div>
+                            <div class="bg-white dark:bg-brandCard/90 border border-slate-200 dark:border-slate-800 rounded-2xl p-3.5 shadow-sm text-center lg:text-right">
+                                <span class="text-[11px] text-slate-500 dark:text-slate-400 block mb-0.5">المدرسة</span>
+                                <span class="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white">بدر المباركة الخاصة</span>
+                            </div>
+                            <div class="bg-white dark:bg-brandCard/90 border border-slate-200 dark:border-slate-800 rounded-2xl p-3.5 shadow-sm text-center lg:text-right">
+                                <span class="text-[11px] text-slate-500 dark:text-slate-400 block mb-0.5">الهوايات</span>
+                                <span class="text-xs sm:text-sm font-extrabold text-amber-600 dark:text-brandGold">البرمجة والشطرنج</span>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
+                            <a href="#youtube-channel" class="bg-red-600 hover:bg-red-700 text-white font-extrabold px-6 py-3.5 rounded-2xl shadow-lg shadow-red-600/25 transition-all flex items-center gap-2">
+                                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                                <span>شاهد قناتي على يوتيوب</span>
+                            </a>
+                            <a href="#subscriptions-section" class="bg-gradient-to-l from-brandBlue to-brandCyan text-white font-extrabold px-6 py-3.5 rounded-2xl shadow-lg shadow-brandBlue/25 transition-all">
+                                باقات الاشتراك 💳
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- بطاقة الشعار التفاعلية في الصفحة الرئيسية -->
+                    <div class="lg:col-span-5 flex justify-center">
+                        <div class="relative bg-white dark:bg-gradient-to-b dark:from-brandCard dark:to-[#070B19] border border-slate-200 dark:border-brandBlue/30 rounded-[2rem] p-8 sm:p-10 shadow-xl flex flex-col items-center animate-float">
+                            <div class="absolute -inset-1 bg-gradient-to-r from-brandBlue via-brandCyan to-brandGold rounded-[2rem] blur opacity-15 dark:opacity-20 pointer-events-none"></div>
+                            <button type="button" onclick="toggleHeroBulb()" class="relative z-10 cursor-pointer focus:outline-none" title="اضغط لتشغيل أو إطفاء اللمبة">
+                                <svg id="hero-logo-svg" class="w-44 h-48 sm:w-52 sm:h-56 bulb-glow-on" viewBox="0 0 260 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M92 98C92 75 110 58 132 58" stroke="#FFA500" stroke-width="6.5" stroke-linecap="round"/>
+                                    <path d="M148 64L168 42L156 72" fill="#FFA500"/>
+                                    <path d="M102 122L116 112L114 128Z" fill="#FFA500"/>
+                                    <path d="M98 158C83 145 74 126 74 104C74 71 100 45 132 45C164 45 190 71 190 104C190 126 181 145 166 158C159 164 156 171 155 178H109C108 171 105 164 98 158Z" stroke="#0066FF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M72 152C88 124 112 102 132 92L126 116L188 34C174 74 154 106 132 124L138 100C114 114 92 132 72 152Z" fill="#00C8FF" stroke="#00C8FF" stroke-width="3" stroke-linejoin="round"/>
+                                    <rect x="105" y="187" width="54" height="8" rx="4" fill="#0066FF"/>
+                                    <path d="M114 202H150C148 211 141 217 132 217C123 217 116 211 114 202Z" fill="#0066FF"/>
+                                    <text x="130" y="250" text-anchor="middle" class="fill-slate-900 dark:fill-white transition-colors" font-family="Cairo, sans-serif" font-weight="900" font-size="34">تِكَّة ذكاء</text>
+                                    <text x="130" y="273" text-anchor="middle" class="fill-slate-500 dark:fill-slate-400 transition-colors" font-family="Poppins, sans-serif" font-weight="600" font-size="18" letter-spacing="1">Smart Flick</text>
+                                </svg>
+                            </button>
+                            <span class="relative z-10 mt-3 text-xs text-slate-500 dark:text-slate-400 font-bold">اضغط على اللمبة لتجربة الإضاءة 💡</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. قسم قناتي على يوتيوب (تِكّة ذكاء | Smart Flick) -->
+            <section id="youtube-channel" class="py-12 sm:py-16 px-4 bg-white/80 dark:bg-brandCard/40 border-y border-slate-200 dark:border-slate-800/60">
+                <div class="max-w-5xl mx-auto">
+                    <div class="flex flex-col sm:flex-row items-center justify-between gap-4 mb-8 text-center sm:text-right">
+                        <div>
+                            <span class="text-red-600 dark:text-red-400 text-xs font-extrabold tracking-wider">صناعة المحتوى التعليمي</span>
+                            <h2 class="text-2xl sm:text-4xl font-black text-slate-900 dark:text-white mt-1">قناتي: تِكّة ذكاء | Smart Flick 🎬</h2>
+                        </div>
+                        <a href="https://youtu.be/yzgjJ2MBaUo?si=cY1xIC9AquYr69Rm" target="_blank" rel="noopener noreferrer"
+                            class="bg-red-600 hover:bg-red-700 text-white font-extrabold px-5 py-3 rounded-2xl shadow-md transition-all flex items-center gap-2 text-xs sm:text-sm">
+                            <span>اشترك في القناة الآن</span>
+                            <span>🔔</span>
+                        </a>
+                    </div>
+
+                    <!-- بطاقة الفيديو المدمج + ملخص المحتوى -->
+                    <div id="videos-grid" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                        <!-- مشغل فيديو يوتيوب الأساسي -->
+                        <div class="lg:col-span-7 bg-slate-900 rounded-3xl overflow-hidden shadow-xl border border-slate-200 dark:border-slate-800 flex flex-col">
+                            <div class="relative w-full aspect-video bg-black">
+                                <iframe id="main-yt-iframe" class="w-full h-full"
+                                    src="https://www.youtube.com/embed/yzgjJ2MBaUo"
+                                    title="قناتي اتقفلت.. ده أول فيديو! | الخديوي إسماعيل - تالتة إعدادي 2027"
+                                    frameborder="0"
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                    allowfullscreen>
+                                </iframe>
+                            </div>
+                            <div class="p-4 sm:p-5 bg-slate-900 text-white flex items-center justify-between gap-3">
+                                <div>
+                                    <span class="text-[11px] text-brandCyan font-bold block">الفيديو المميز على القناة</span>
+                                    <h3 id="main-yt-title" class="text-sm sm:text-base font-extrabold">قناتي اتقفلت.. ده أول فيديو! | الخديوي إسماعيل - تالتة إعدادي 2027</h3>
+                                </div>
+                                <a id="main-yt-link" href="https://youtu.be/yzgjJ2MBaUo" target="_blank" rel="noopener noreferrer" class="text-xs bg-white/10 hover:bg-white/20 px-3 py-2 rounded-xl font-bold shrink-0 transition-colors">
+                                    فتح في يوتيوب ↗
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- بطاقة أسلوب الشرح ومحتوى الحلقة -->
+                        <div class="lg:col-span-5 bg-slate-50 dark:bg-brandCard border border-slate-200 dark:border-slate-800 rounded-3xl p-6 flex flex-col justify-between space-y-5">
+                            <div>
+                                <h3 class="text-lg sm:text-xl font-black text-slate-900 dark:text-white mb-3 flex items-center gap-2">
+                                    <span>📚</span>
+                                    <span>ماذا ستجد في قناتي؟</span>
+                                </h3>
+                                <ul class="space-y-3 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+                                    <li class="flex items-start gap-2.5">
+                                        <span class="w-5 h-5 rounded-full bg-brandBlue/15 text-brandBlue dark:text-brandCyan flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
+                                        <span><strong>تاريخ تالتة إعدادي 2027:</strong> شرح عصر محمد سعيد باشا والخديوي إسماعيل واللائحة السعيدية وقناة السويس بأسلوب حكائي ممتع.</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <span class="w-5 h-5 rounded-full bg-brandCyan/15 text-brandBlue dark:text-brandCyan flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
+                                        <span><strong>فهم بدون حفظ أعمى:</strong> ربط الأحداث التاريخية ببعضها لتثبت في ذهنك من أول مرة.</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <span class="w-5 h-5 rounded-full bg-brandGold/20 text-amber-600 dark:text-brandGold flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
+                                        <span><strong>بداية جديدة وقوية:</strong> دعمكم بالاشتراك ومشاركة الفيديوهات يساعدنا نكبر سوا!</span>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div class="p-4 rounded-2xl bg-brandBlue/10 dark:bg-brandBlue/15 border border-brandBlue/20 text-xs text-slate-700 dark:text-slate-200 font-semibold">
+                                💡 <strong>نصيحة إبراهيم:</strong> "التاريخ مش مجرد تواريخ تتحفظ، التاريخ قصة لو فهمتها هتحبها وتقفلها!"
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- حاوية الفيديوهات الإضافية المضافة من لوحة الإدارة -->
+                    <div id="extra-videos-container" class="hidden mt-8 space-y-4">
+                        <h3 class="text-lg sm:text-xl font-black text-slate-900 dark:text-white">🎥 حلقات ومقاطع إضافية على القناة</h3>
+                        <div id="extra-videos-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. قسم من أنا والمدرسة والهوايات -->
+            <section id="about" class="py-12 sm:py-16 px-4">
+                <div class="max-w-5xl mx-auto">
+                    <div class="text-center mb-10">
+                        <span class="text-brandBlue dark:text-brandCyan text-xs font-extrabold tracking-wider">تعرف على صاحب المنصة</span>
+                        <h2 class="text-2xl sm:text-4xl font-black text-slate-900 dark:text-white mt-1">مسيرتي وهواياتي 🌟</h2>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="bg-white dark:bg-brandCard border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-sm">
+                            <div class="w-12 h-12 rounded-2xl bg-brandBlue/15 text-brandBlue dark:text-brandCyan flex items-center justify-center text-2xl mb-4">🏫</div>
+                            <h3 class="text-lg font-black text-slate-900 dark:text-white mb-2">الدراسة والمدرسة</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                                أدرس في <strong>الصف الثالث الإعدادي</strong> بمدرسة <strong>بدر المباركة الخاصة</strong>، وأسعى للجمع بين التفوق الدراسي وصناعة المحتوى المفيد لزملائي.
+                            </p>
+                        </div>
+
+                        <div class="bg-white dark:bg-brandCard border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-sm">
+                            <div class="w-12 h-12 rounded-2xl bg-brandCyan/15 text-brandBlue dark:text-brandCyan flex items-center justify-center text-2xl mb-4">💻</div>
+                            <h3 class="text-lg font-black text-slate-900 dark:text-white mb-2">شغف البرمجة</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                                أعشق بناء المواقع التفاعلية، حل الألغاز المنطقية، وتطوير أدوات وألعاب ذكية مثل <strong>تِكّة ذكاء | Smart Flick</strong>.
+                            </p>
+                        </div>
+
+                        <div class="bg-white dark:bg-brandCard border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-sm">
+                            <div class="w-12 h-12 rounded-2xl bg-amber-500/15 text-amber-600 dark:text-brandGold flex items-center justify-center text-2xl mb-4">♟️</div>
+                            <h3 class="text-lg font-black text-slate-900 dark:text-white mb-2">عالم الشطرنج</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                                الشطرنج بالنسبة لي تدريب يومي على التفكير الاستراتيجي، حساب الخطوات، والصبر قبل اتخاذ القرار.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. ركن البرمجة والشطرنج التفاعلي (لعبة شطرنج كاملة + لغز تِكّة ذكاء + لعبة إصلاح الأخطاء البرمجية) -->
+            <section id="hobbies-corner" class="py-12 sm:py-16 px-4 bg-white/80 dark:bg-brandCard/40 border-t border-slate-200 dark:border-slate-800/60">
+                <div class="max-w-5xl mx-auto space-y-10">
+                    <!-- بطاقة لعبة الشطرنج التفاعلية -->
+                    <div class="bg-white dark:bg-brandCard border border-slate-200 dark:border-brandBlue/30 rounded-3xl p-5 sm:p-8 shadow-xl">
+                        <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 pb-5 border-b border-slate-200 dark:border-slate-800">
+                            <div>
+                                <span class="inline-block px-3 py-1 rounded-full bg-brandBlue/10 dark:bg-brandBlue/20 text-brandBlue dark:text-brandCyan text-xs font-extrabold mb-2">
+                                    ♟️ ملعب الشطرنج • هواية إبراهيم محمود
+                                </span>
+                                <h3 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">لعبة شطرنج تِكّة ذكاء</h3>
+                                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">اختر قطعة شطرنج ثم اضغط على المربع المضيء للتحرك — يمكنك اللعب ضد بوت تِكّة ذكاء أو ضد صديق!</p>
+                            </div>
+
+                            <!-- أزرار وضع اللعب وإعادة التشغيل -->
+                            <div class="flex flex-wrap items-center gap-2 w-full md:w-auto">
+                                <button type="button" id="mode-ai-btn" onclick="setChessGameMode('ai')" class="flex-1 md:flex-initial px-3.5 py-2 rounded-xl text-xs font-extrabold bg-brandBlue text-white shadow cursor-pointer transition-all">
+                                    🤖 ضد الذكاء الاصطناعي
+                                </button>
+                                <button type="button" id="mode-pvp-btn" onclick="setChessGameMode('pvp')" class="flex-1 md:flex-initial px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-[#070B19] text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700 cursor-pointer transition-all">
+                                    👥 لاعبان (محلي)
+                                </button>
+                                <button type="button" onclick="resetChessGame()" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-amber-500/15 hover:bg-amber-500/25 text-amber-700 dark:text-brandGold border border-amber-500/30 cursor-pointer transition-all">
+                                    🔄 جولة جديدة
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-6 items-start">
+                            <!-- رقعة الشطرنج (8x8) -->
+                            <div class="lg:col-span-7 flex flex-col items-center">
+                                <!-- شريط حالة الدور والنتيجة -->
+                                <div id="chess-status-bar" class="w-full max-w-[440px] mb-3 px-4 py-2.5 rounded-2xl bg-slate-100 dark:bg-[#070B19] border border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs sm:text-sm font-extrabold">
+                                    <span id="chess-turn-badge" class="text-brandBlue dark:text-brandCyan">⚪ دور الأبيض (أنت)</span>
+                                    <span id="chess-captured-info" class="text-slate-500 dark:text-slate-400 text-xs">مأخوذة: —</span>
+                                </div>
+
+                                <!-- الرقعة -->
+                                <div id="chess-board" dir="ltr" class="w-full max-w-[440px] aspect-square grid grid-cols-8 grid-rows-8 rounded-2xl overflow-hidden border-4 border-slate-800 dark:border-slate-700 shadow-2xl select-none"></div>
+                            </div>
+
+                            <!-- لوحة معلومات وسجل نقلات الشطرنج -->
+                            <div class="lg:col-span-5 bg-slate-50 dark:bg-[#070B19] border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4">
+                                <div class="flex items-center justify-between">
+                                    <h4 class="font-black text-slate-900 dark:text-white text-sm sm:text-base">📜 سجل نقلات المباراة</h4>
+                                    <button type="button" onclick="undoChessMove()" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 cursor-pointer transition-colors">
+                                        ↩ تراجع خطوة
+                                    </button>
+                                </div>
+
+                                <div id="chess-moves-log" class="h-52 overflow-y-auto space-y-1.5 pr-1 text-xs font-bold text-slate-700 dark:text-slate-300">
+                                    <p class="text-slate-400 dark:text-slate-500 text-center py-10">لم تبدأ النقلات بعد — حرّك قطعة بيضاء للبدء!</p>
+                                </div>
+
+                                <div class="p-3.5 rounded-xl bg-brandBlue/10 dark:bg-brandBlue/15 border border-brandBlue/20 text-xs text-slate-700 dark:text-slate-200 leading-relaxed">
+                                    ♟️ <strong>تلميح الشطرنج:</strong> السيطرة على المربعات الوسطى في بداية الجيم تمنح قطعك حركة أسرع وهجوماً أقوى كما يحب إبراهيم محمود.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- بطاقة لغز الشطرنج السريع -->
+                    <div class="bg-white dark:bg-brandCard border border-slate-200 dark:border-brandBlue/30 rounded-3xl p-6 sm:p-8 shadow-lg text-center">
+                        <span class="inline-block px-3 py-1 rounded-full bg-amber-500/15 text-amber-600 dark:text-brandGold text-xs font-extrabold mb-3">
+                            ⚡ اختبار سريع من إبراهيم
+                        </span>
+                        <h3 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white mb-2">لغز تِكّة ذكاء السريع</h3>
+                        <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base mb-6">
+                            في لعبة الشطرنج، ما هي القطعة الوحيدة التي يمكنها القفز فوق القطع الأخرى وتتحرك على شكل حرف <strong>(L)</strong>؟
+                        </p>
+
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="quiz-options">
+                            <button type="button" onclick="checkRiddle(this, false)" class="p-3.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#070B19] hover:border-brandBlue font-bold text-sm text-slate-800 dark:text-slate-200 transition-all cursor-pointer">
+                                ♜ الطابية (القلعة)
+                            </button>
+                            <button type="button" onclick="checkRiddle(this, true)" class="p-3.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#070B19] hover:border-brandBlue font-bold text-sm text-slate-800 dark:text-slate-200 transition-all cursor-pointer">
+                                ♞ الحصان
+                            </button>
+                            <button type="button" onclick="checkRiddle(this, false)" class="p-3.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#070B19] hover:border-brandBlue font-bold text-sm text-slate-800 dark:text-slate-200 transition-all cursor-pointer">
+                                ♝ الفيل
+                            </button>
+                            <button type="button" onclick="checkRiddle(this, false)" class="p-3.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#070B19] hover:border-brandBlue font-bold text-sm text-slate-800 dark:text-slate-200 transition-all cursor-pointer">
+                                ♛ الوزير
+                            </button>
+                        </div>
+
+                        <p id="riddle-feedback" class="mt-4 text-sm font-bold hidden"></p>
+                    </div>
+
+                    <!-- بطاقة لعبة إصلاح الأخطاء البرمجية (Debug Game) -->
+                    <div id="debug-game-card" class="bg-white dark:bg-brandCard border border-slate-200 dark:border-brandCyan/35 rounded-3xl p-5 sm:p-8 shadow-xl">
+                        <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 pb-5 border-b border-slate-200 dark:border-slate-800">
+                            <div>
+                                <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-xs font-extrabold mb-2">
+                                    💻 تحدي البرمجة • صائد الأخطاء (5 لغات برمجة)
+                                </span>
+                                <h3 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">لعبة إصلاح الأخطاء البرمجية</h3>
+                                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">اختر لغة البرمجة أولاً، ثم اكتشف الخطأ البرمجي واختر الإصلاح الصحيح لتشغيل الكود!</p>
+                            </div>
+
+                            <!-- عداد المرحلة والنقاط والمحاولات -->
+                            <div class="flex flex-wrap items-center gap-2 text-xs font-extrabold">
+                                <span id="bug-level-badge" class="px-3 py-2 rounded-xl bg-brandBlue/15 text-brandBlue dark:text-brandCyan">المرحلة 1 / 2</span>
+                                <span id="bug-score-badge" class="px-3 py-2 rounded-xl bg-amber-500/15 text-amber-700 dark:text-brandGold">⭐ النقاط: 0</span>
+                                <span id="bug-lives-badge" class="px-3 py-2 rounded-xl bg-red-500/15 text-red-600 dark:text-red-400">❤️❤️❤️</span>
+                            </div>
+                        </div>
+
+                        <!-- شريط اختيار لغة البرمجة (5 لغات) -->
+                        <div class="pt-4 pb-2">
+                            <span class="block text-xs font-extrabold text-slate-600 dark:text-slate-300 mb-2.5">🌐 اختر لغة البرمجة:</span>
+                            <div id="debug-lang-selector" class="flex flex-wrap items-center gap-2" dir="ltr">
+                                <button type="button" data-lang="javascript" onclick="setDebugLanguage('javascript')"
+                                    class="debug-lang-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-brandBlue text-white shadow cursor-pointer transition-all">
+                                    JavaScript
+                                </button>
+                                <button type="button" data-lang="python" onclick="setDebugLanguage('python')"
+                                    class="debug-lang-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-[#070B19] text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700 cursor-pointer transition-all">
+                                    Python
+                                </button>
+                                <button type="button" data-lang="html" onclick="setDebugLanguage('html')"
+                                    class="debug-lang-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-[#070B19] text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700 cursor-pointer transition-all">
+                                    HTML / CSS
+                                </button>
+                                <button type="button" data-lang="cpp" onclick="setDebugLanguage('cpp')"
+                                    class="debug-lang-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-[#070B19] text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700 cursor-pointer transition-all">
+                                    C++
+                                </button>
+                                <button type="button" data-lang="java" onclick="setDebugLanguage('java')"
+                                    class="debug-lang-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-[#070B19] text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700 cursor-pointer transition-all">
+                                    Java
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-4 items-start">
+                            <!-- محرر الكود المعطوب -->
+                            <div class="lg:col-span-7 bg-slate-950 text-slate-100 rounded-2xl border border-slate-800 overflow-hidden shadow-lg" dir="ltr">
+                                <div class="flex items-center justify-between px-4 py-2.5 bg-slate-900 border-b border-slate-800 text-xs">
+                                    <div class="flex items-center gap-2">
+                                        <span class="w-3 h-3 rounded-full bg-red-500"></span>
+                                        <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                                        <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                                        <span id="bug-filename" class="ml-2 font-mono text-slate-300 font-bold">calculator.js</span>
+                                    </div>
+                                    <span id="bug-lang-tag" class="px-2.5 py-0.5 rounded-lg bg-brandBlue/20 text-brandCyan font-bold">JavaScript</span>
+                                </div>
+                                <pre id="bug-code-display" class="p-4 sm:p-5 font-mono text-xs sm:text-sm text-emerald-300 overflow-x-auto leading-relaxed"></pre>
+                                <div class="px-4 py-3 bg-slate-900/70 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2" dir="rtl">
+                                    <button type="button" onclick="showBugHint()" class="text-xs font-bold text-amber-400 hover:underline cursor-pointer">
+                                        💡 تلميح برمجي
+                                    </button>
+                                    <button type="button" onclick="resetDebugGame()" class="text-xs font-bold text-slate-400 hover:text-white cursor-pointer">
+                                        🔄 إعادة اللعبة
+                                    </button>
+                                </div>
+                                <div id="bug-hint-box" class="hidden px-4 py-2.5 bg-amber-500/10 border-t border-amber-500/20 text-amber-200 text-xs font-bold" dir="rtl"></div>
+                            </div>
+
+                            <!-- خيارات الإصلاح ونتيجة التنفيذ -->
+                            <div class="lg:col-span-5 bg-slate-50 dark:bg-[#070B19] border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4">
+                                <div>
+                                    <h4 id="bug-challenge-title" class="font-black text-slate-900 dark:text-white text-sm sm:text-base mb-1">ما هو الخطأ في هذا الكود؟</h4>
+                                    <p id="bug-challenge-desc" class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed"></p>
+                                </div>
+
+                                <div id="bug-options-list" class="space-y-2.5"></div>
+
+                                <div id="bug-console-output" class="p-3.5 rounded-xl bg-slate-950 text-slate-200 font-mono text-xs leading-relaxed border border-slate-800 min-h-[70px]" dir="ltr">
+                                    <span class="text-slate-500">// Console Output: Choose a fix to run the code...</span>
+                                </div>
+
+                                <button type="button" id="bug-next-btn" onclick="nextDebugLevel()" class="hidden w-full bg-gradient-to-l from-emerald-600 to-teal-500 text-white font-extrabold py-3 rounded-xl shadow cursor-pointer transition-all">
+                                    المرحلة التالية ⬅️
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. قسم باقات وأسعار الاشتراك + أرقام التواصل والمحفظة -->
+            <section id="subscriptions-section" class="py-12 sm:py-16 px-4 bg-white/80 dark:bg-brandCard/40 border-y border-slate-200 dark:border-slate-800/60">
+                <div class="max-w-5xl mx-auto">
+                    <div class="text-center mb-10">
+                        <span class="inline-block px-3 py-1 rounded-full bg-amber-500/15 text-amber-600 dark:text-brandGold text-xs font-extrabold mb-2">
+                            💳 عروض وباقات تِكّة ذكاء
+                        </span>
+                        <h2 class="text-2xl sm:text-4xl font-black text-slate-900 dark:text-white mt-1">باقات وأسعار الاشتراك 🔥</h2>
+                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-2">اختر الباقة المناسبة لك، وحوّل على رقم المحفظة ثم تواصل معنا لتأكيد اشتراكك فوراً.</p>
+                    </div>
+
+                    <!-- بطاقات الأسعار الثلاث + اشتراك المراجعات -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+                        <!-- باقة الشهر -->
+                        <div class="bg-white dark:bg-brandCard border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-sm flex flex-col justify-between hover:border-brandCyan transition-all">
+                            <div>
+                                <div class="flex items-center justify-between mb-3">
+                                    <span class="px-3 py-1 rounded-full bg-brandCyan/15 text-brandBlue dark:text-brandCyan text-xs font-extrabold">اشتراك شهري</span>
+                                    <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded-full">وفّر 25 ج</span>
+                                </div>
+                                <h3 class="text-xl font-black text-slate-900 dark:text-white mb-2">باقة الشهر</h3>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mb-5">متابعة شهرية كاملة للشرح، المراجعات، والتحديات.</p>
+                                <div class="flex items-baseline gap-2 mb-5">
+                                    <span class="text-3xl sm:text-4xl font-black text-brandBlue dark:text-brandCyan">125</span>
+                                    <span class="text-xs font-bold text-slate-700 dark:text-slate-300">جنيه</span>
+                                    <span class="text-sm font-bold text-slate-400 line-through mr-1">150 جنيه</span>
+                                </div>
+                            </div>
+                            <button type="button" onclick="selectSubscriptionPlan('باقة الشهر (125 ج بدل 150 ج)')"
+                                class="w-full bg-slate-900 dark:bg-brandBlue hover:opacity-95 text-white font-extrabold py-3 rounded-2xl text-xs sm:text-sm transition-all cursor-pointer">
+                                اشترك في باقة الشهر 🚀
+                            </button>
+                        </div>
+
+                        <!-- باقة الترم كامل -->
+                        <div class="relative bg-white dark:bg-brandCard border-2 border-brandGold rounded-3xl p-6 shadow-xl flex flex-col justify-between">
+                            <span class="absolute -top-3 right-6 bg-gradient-to-l from-amber-500 to-brandGold text-slate-950 text-[11px] font-black px-3 py-0.5 rounded-full shadow">
+                                ⭐ الأكثر طلباً
+                            </span>
+                            <div>
+                                <div class="flex items-center justify-between mb-3">
+                                    <span class="px-3 py-1 rounded-full bg-amber-500/15 text-amber-700 dark:text-brandGold text-xs font-extrabold">اشتراك ترم كامل</span>
+                                    <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded-full">وفّر 50 ج</span>
+                                </div>
+                                <h3 class="text-xl font-black text-slate-900 dark:text-white mb-2">باقة الترم كامل</h3>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mb-5">تغطية شاملة لمنهج الترم بالكامل مع حل تدريبات ومراجعات نهائية.</p>
+                                <div class="flex items-baseline gap-2 mb-5">
+                                    <span class="text-3xl sm:text-4xl font-black text-amber-600 dark:text-brandGold">550</span>
+                                    <span class="text-xs font-bold text-slate-700 dark:text-slate-300">جنيه</span>
+                                    <span class="text-sm font-bold text-slate-400 line-through mr-1">600 جنيه</span>
+                                </div>
+                            </div>
+                            <button type="button" onclick="selectSubscriptionPlan('باقة الترم كامل (550 ج بدل 600 ج)')"
+                                class="w-full bg-gradient-to-l from-amber-500 to-brandGold text-slate-950 font-black py-3 rounded-2xl text-xs sm:text-sm shadow-md hover:opacity-95 transition-all cursor-pointer">
+                                اشترك في باقة الترم ⚡
+                            </button>
+                        </div>
+
+                        <!-- باقة السنة كاملة -->
+                        <div class="bg-white dark:bg-brandCard border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-sm flex flex-col justify-between hover:border-brandBlue transition-all">
+                            <div>
+                                <div class="flex items-center justify-between mb-3">
+                                    <span class="px-3 py-1 rounded-full bg-brandBlue/15 text-brandBlue dark:text-brandCyan text-xs font-extrabold">اشتراك سنوي</span>
+                                    <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded-full">وفّر 100 ج</span>
+                                </div>
+                                <h3 class="text-xl font-black text-slate-900 dark:text-white mb-2">باقة السنة كاملة</h3>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mb-5">اشتراك العام الدراسي بالكامل بأقوى توفير ومتابعة مستمرة طوال السنة.</p>
+                                <div class="flex items-baseline gap-2 mb-5">
+                                    <span class="text-3xl sm:text-4xl font-black text-brandBlue dark:text-brandCyan">1100</span>
+                                    <span class="text-xs font-bold text-slate-700 dark:text-slate-300">جنيه</span>
+                                    <span class="text-sm font-bold text-slate-400 line-through mr-1">1200 جنيه</span>
+                                </div>
+                            </div>
+                            <button type="button" onclick="selectSubscriptionPlan('باقة السنة كاملة (1100 ج بدل 1200 ج)')"
+                                class="w-full bg-gradient-to-l from-brandBlue to-brandCyan text-white font-extrabold py-3 rounded-2xl text-xs sm:text-sm hover:opacity-95 transition-all cursor-pointer">
+                                اشترك في باقة السنة 🏆
+                            </button>
+                        </div>
+
+                        <!-- اشتراك المراجعات -->
+                        <div class="bg-white dark:bg-brandCard border border-emerald-500/50 dark:border-emerald-400/40 rounded-3xl p-6 shadow-sm flex flex-col justify-between hover:border-emerald-500 transition-all">
+                            <div>
+                                <div class="flex items-center justify-between mb-3">
+                                    <span class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 text-xs font-extrabold">اشتراك المراجعات</span>
+                                    <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded-full">وفّر 50 ج</span>
+                                </div>
+                                <h3 class="text-xl font-black text-slate-900 dark:text-white mb-2">اشتراك المراجعات</h3>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mb-5">مراجعات شاملة وحل أسئلة متوقعة وتدريبات مكثفة قبل الامتحانات.</p>
+                                <div class="flex items-baseline gap-2 mb-5">
+                                    <span class="text-3xl sm:text-4xl font-black text-emerald-600 dark:text-emerald-400">100</span>
+                                    <span class="text-xs font-bold text-slate-700 dark:text-slate-300">جنيه</span>
+                                    <span class="text-sm font-bold text-slate-400 line-through mr-1">150 جنيه</span>
+                                </div>
+                            </div>
+                            <button type="button" onclick="selectSubscriptionPlan('اشتراك المراجعات (100 ج بدل 150 ج)')"
+                                class="w-full bg-gradient-to-l from-emerald-600 to-teal-500 text-white font-extrabold py-3 rounded-2xl text-xs sm:text-sm hover:opacity-95 transition-all cursor-pointer">
+                                اشترك في المراجعات 📝
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- بطاقة المحاضرة الأولى مجاناً -->
+                    <div id="free-first-lecture-card" class="mb-8 bg-gradient-to-l from-emerald-500/15 via-brandCyan/10 to-brandBlue/15 border border-emerald-500/40 rounded-3xl p-5 sm:p-6 flex flex-col md:flex-row items-center justify-between gap-4 shadow-sm">
+                        <div class="space-y-1 text-center md:text-right">
+                            <span class="inline-block px-3 py-0.5 rounded-full bg-emerald-500 text-white text-xs font-black mb-1">
+                                🎁 هدية مجانية للطلاب
+                            </span>
+                            <h3 class="text-lg sm:text-2xl font-black text-slate-900 dark:text-white">
+                                المحاضرة الأولى مجاناً 100% — <span class="text-emerald-600 dark:text-emerald-400">مجاناً</span>
+                            </h3>
+                            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+                                جرّب أسلوب الشرح أولاً في (دراسات، علوم، أو تكنولوجيا المعلومات والاتصالات) حتى 3 إعدادي قبل أي اشتراك.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap items-center justify-center gap-2.5 shrink-0">
+                            <a href="#youtube-channel"
+                                class="px-4 py-3 rounded-2xl bg-red-600 hover:bg-red-700 text-white text-xs sm:text-sm font-extrabold shadow transition-all">
+                                شاهد المحاضرة الأولى مجاناً ▶️
+                            </a>
+                            <button type="button" onclick="selectSubscriptionPlan('المحاضرة الأولى مجاناً (0 جنيه - مجاناً)')"
+                                class="px-4 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow transition-all cursor-pointer">
+                                احجز المحاضرة المجانية 🎁
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- بطاقات رقم التواصل ورقم المحفظة -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="bg-white dark:bg-brandCard border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-3 shadow-sm">
+                            <div>
+                                <span class="text-xs font-bold text-slate-500 dark:text-slate-400 block">📞 رقم التواصل المباشر</span>
+                                <span class="text-lg sm:text-xl font-black font-poppins text-slate-900 dark:text-white" dir="ltr">01122251199</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button type="button" onclick="copyToClipboard('01122251199', 'تم نسخ رقم التواصل')"
+                                    class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-[#070B19] hover:bg-slate-200 dark:hover:bg-slate-800 text-xs font-extrabold text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700 cursor-pointer">
+                                    نسخ 📋
+                                </button>
+                                <a href="tel:01122251199"
+                                    class="px-3 py-2 rounded-xl bg-brandBlue text-white text-xs font-extrabold">
+                                    اتصال
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="bg-white dark:bg-brandCard border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-3 shadow-sm">
+                            <div>
+                                <span class="text-xs font-bold text-slate-500 dark:text-slate-400 block">👛 رقم المحفظة للتحويل</span>
+                                <span class="text-lg sm:text-xl font-black font-poppins text-amber-600 dark:text-brandGold" dir="ltr">01010111046</span>
+                            </div>
+                            <button type="button" onclick="copyToClipboard('01010111046', 'تم نسخ رقم المحفظة')"
+                                class="px-3.5 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-xs font-extrabold text-amber-700 dark:text-brandGold border border-amber-500/30 cursor-pointer">
+                                نسخ المحفظة 📋
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 6. قسم تواصل مع إبراهيم محمود -->
+            <section id="contact-section" class="py-12 sm:py-16 px-4">
+                <div class="max-w-3xl mx-auto bg-white dark:bg-brandCard border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-xl">
+                    <div class="text-center mb-6">
+                        <span class="inline-block px-3 py-1 rounded-full bg-brandCyan/15 text-brandBlue dark:text-brandCyan text-xs font-extrabold mb-2">
+                            ✉️ صندوق الرسائل المباشر
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">تواصل مع إبراهيم محمود</h2>
+                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">
+                            للتواصل: <strong class="font-poppins text-slate-900 dark:text-white" dir="ltr">01122251199</strong> • المحفظة: <strong class="font-poppins text-amber-600 dark:text-brandGold" dir="ltr">01010111046</strong>
+                        </p>
+                    </div>
+
+                    <form id="contact-ibrahim-form" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="msg-sender-name" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">اسمك</label>
+                                <input type="text" id="msg-sender-name" required placeholder="اكتب اسمك"
+                                    class="w-full bg-slate-50 dark:bg-[#070B19] border border-slate-300 dark:border-slate-700 rounded-2xl px-4 py-2.5 text-sm text-slate-900 dark:text-white outline-none focus:border-brandCyan">
+                            </div>
+                            <div>
+                                <label for="msg-topic" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">موضوع الرسالة</label>
+                                <select id="msg-topic"
+                                    class="w-full bg-slate-50 dark:bg-[#070B19] border border-slate-300 dark:border-slate-700 rounded-2xl px-4 py-2.5 text-sm text-slate-900 dark:text-white outline-none focus:border-brandCyan">
+                                    <option value="شرح ومذاكرة (3 إعدادي)">شرح ومذاكرة (3 إعدادي)</option>
+                                    <option value="اشتراك في الباقات">اشتراك في الباقات</option>
+                                    <option value="اقتراح فيديو على يوتيوب">اقتراح فيديو على يوتيوب</option>
+                                    <option value="تحدي برمجة أو شطرنج">تحدي برمجة أو شطرنج</option>
+                                    <option value="تحية ودعم">تحية ودعم</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div>
+                            <label for="msg-body" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">رسالتك</label>
+                            <textarea id="msg-body" rows="4" required placeholder="اكتب رسالتك هنا..."
+                                class="w-full bg-slate-50 dark:bg-[#070B19] border border-slate-300 dark:border-slate-700 rounded-2xl px-4 py-2.5 text-sm text-slate-900 dark:text-white outline-none focus:border-brandCyan"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-gradient-to-l from-brandBlue via-brandCyan to-brandBlue text-white font-extrabold py-3.5 rounded-2xl shadow-lg cursor-pointer transition-all">
+                            إرسال الرسالة الآن 🚀
+                        </button>
+                    </form>
+                </div>
+            </section>
+        </main>
+
+        <!-- التذييل (Footer) -->
+        <footer class="bg-white dark:bg-[#050814] border-t border-slate-200 dark:border-slate-800/80 py-8 px-4 text-center">
+            <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-2">
+                    <span class="text-brandBlue dark:text-brandCyan font-black text-lg">تِكّة ذكاء</span>
+                    <span class="text-slate-400 dark:text-slate-600">|</span>
+                    <span class="text-slate-600 dark:text-slate-400 text-sm">جميع الحقوق محفوظة لـ <strong class="text-slate-900 dark:text-white">إبراهيم محمود</strong> © 2026</span>
+                </div>
+                <div class="text-xs text-slate-500">
+                    تواصل: <span class="font-poppins" dir="ltr">01122251199</span> • محفظة: <span class="font-poppins" dir="ltr">01010111046</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- 3. مركز القيادة ولوحة تحكم إبراهيم محمود المتكاملة         -->
+    <!-- ========================================================= -->
+    <div id="admin-modal" class="fixed inset-0 z-[60] hidden bg-black/80 backdrop-blur-md flex items-center justify-center p-2 sm:p-4">
+        <div class="bg-white dark:bg-brandCard border border-slate-200 dark:border-brandBlue/40 rounded-3xl w-full max-w-5xl max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
+            
+            <!-- رأس النافذة -->
+            <div class="p-4 sm:p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50 dark:bg-[#070B19]">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-2xl bg-amber-500/15 text-amber-600 dark:text-brandGold flex items-center justify-center text-xl">
+                        👑
+                    </div>
+                    <div>
+                        <h3 class="text-base sm:text-xl font-black text-slate-900 dark:text-white">مركز القيادة الإداري • إبراهيم محمود</h3>
+                        <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400">الدخول السريع لجميع الصفحات، إدارة الزوار، الفيديوهات، والرسائل</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="toggleTheme()" title="تبديل الوضع" class="w-9 h-9 rounded-xl bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200 flex items-center justify-center cursor-pointer text-sm">
+                        <span class="theme-icon">☀️</span>
+                    </button>
+                    <button type="button" onclick="closeAdminModal()" class="w-9 h-9 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-red-500/20 hover:text-red-500 text-slate-600 dark:text-slate-400 flex items-center justify-center transition-colors cursor-pointer font-bold">
+                        ✕
+                    </button>
+                </div>
+            </div>
+
+            <!-- شاشة إدخال الرمز السري لصاحب الموقع -->
+            <div id="admin-auth-view" class="p-6 sm:p-10 text-center max-w-md mx-auto my-auto">
+                <div class="w-16 h-16 rounded-3xl bg-brandBlue/10 dark:bg-brandBlue/15 text-brandBlue dark:text-brandCyan flex items-center justify-center text-3xl mx-auto mb-4">
+                    🔐
+                </div>
+                <h4 class="text-xl font-extrabold text-slate-900 dark:text-white mb-2">منطقة خاصة بصاحب الموقع</h4>
+                <p class="text-sm text-slate-600 dark:text-slate-400 mb-6">
+                    هذه اللوحة مخصصة لـ <strong class="text-slate-900 dark:text-white">إبراهيم محمود</strong> فقط. يرجى إدخال كلمة المرور الإدارية للمتابعة.
+                </p>
+
+                <form id="admin-pin-form" class="space-y-4">
+                    <input type="password" id="admin-pin-input" required placeholder="••••••••" dir="ltr" autocomplete="off"
+                        class="w-full bg-slate-50 dark:bg-[#070B19] border border-slate-300 dark:border-slate-700 focus:border-brandGold rounded-2xl px-4 py-3 text-center text-lg tracking-widest text-slate-900 dark:text-white outline-none">
+                    <button type="submit" id="admin-pin-submit-btn" class="w-full bg-gradient-to-l from-brandGold to-amber-600 text-slate-950 font-black py-3 rounded-2xl hover:opacity-95 transition-all cursor-pointer">
+                        دخول لوحة التحكم الكاملة 🚀
+                    </button>
+                </form>
+            </div>
+
+            <!-- لوحة التحكم الإدارية المتكاملة (تظهر بعد إدخال الرمز الصحيح) -->
+            <div id="admin-dashboard-view" class="hidden flex-col flex-grow overflow-hidden">
+                
+                <!-- بطاقات الإحصائيات السريعة -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 p-3 sm:p-4 bg-slate-100/80 dark:bg-[#090F24] border-b border-slate-200 dark:border-slate-800">
+                    <div class="bg-white dark:bg-brandCard border border-slate-200 dark:border-slate-800 p-3 rounded-2xl flex items-center justify-between">
+                        <div>
+                            <span class="text-[11px] text-slate-500 dark:text-slate-400 block">الزوار المسجلين</span>
+                            <span id="visitors-count" class="text-xl font-black text-brandBlue dark:text-brandCyan">0</span>
+                        </div>
+                        <span class="text-2xl">👥</span>
+                    </div>
+                    <div class="bg-white dark:bg-brandCard border border-slate-200 dark:border-slate-800 p-3 rounded-2xl flex items-center justify-between">
+                        <div>
+                            <span class="text-[11px] text-slate-500 dark:text-slate-400 block">رسائل الزوار</span>
+                            <span id="messages-count" class="text-xl font-black text-emerald-600 dark:text-emerald-400">0</span>
+                        </div>
+                        <span class="text-2xl">📩</span>
+                    </div>
+                    <div class="bg-white dark:bg-brandCard border border-slate-200 dark:border-slate-800 p-3 rounded-2xl flex items-center justify-between">
+                        <div>
+                            <span class="text-[11px] text-slate-500 dark:text-slate-400 block">فيديوهات القناة</span>
+                            <span id="videos-count" class="text-xl font-black text-red-600 dark:text-red-400">1</span>
+                        </div>
+                        <span class="text-2xl">🎬</span>
+                    </div>
+                    <div class="bg-white dark:bg-brandCard border border-slate-200 dark:border-slate-800 p-3 rounded-2xl flex items-center justify-between">
+                        <div>
+                            <span class="text-[11px] text-slate-500 dark:text-slate-400 block">صفحات الموقع</span>
+                            <span class="text-xl font-black text-amber-600 dark:text-brandGold">8</span>
+                        </div>
+                        <span class="text-2xl">🗺️</span>
+                    </div>
+                </div>
+
+                <!-- شريط التبويبات الإدارية -->
+                <div class="flex items-center gap-1.5 px-3 sm:px-5 pt-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#070B19] overflow-x-auto shrink-0">
+                    <button type="button" onclick="switchAdminTab('pages')" data-tab="pages" class="admin-tab-btn px-4 py-2.5 rounded-t-2xl text-xs sm:text-sm font-extrabold border-b-2 border-brandBlue text-brandBlue dark:text-brandCyan bg-white dark:bg-brandCard whitespace-nowrap cursor-pointer">
+                        🗺️ خريطة الصفحات والدخول السريع
+                    </button>
+                    <button type="button" onclick="switchAdminTab('visitors')" data-tab="visitors" class="admin-tab-btn px-4 py-2.5 rounded-t-2xl text-xs sm:text-sm font-bold border-b-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white whitespace-nowrap cursor-pointer">
+                        👥 سجل الزوار المسجلين
+                    </button>
+                    <button type="button" onclick="switchAdminTab('content')" data-tab="content" class="admin-tab-btn px-4 py-2.5 rounded-t-2xl text-xs sm:text-sm font-bold border-b-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white whitespace-nowrap cursor-pointer">
+                        🎬 إدارة الفيديوهات والإعلانات
+                    </button>
+                    <button type="button" onclick="switchAdminTab('inbox')" data-tab="inbox" class="admin-tab-btn px-4 py-2.5 rounded-t-2xl text-xs sm:text-sm font-bold border-b-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white whitespace-nowrap cursor-pointer">
+                        📩 صندوق رسائل الزوار
+                    </button>
+                </div>
+
+                <!-- محتوى التبويبات -->
+                <div class="p-4 sm:p-6 overflow-y-auto flex-grow">
+                    
+                    <!-- التبويب 1: خريطة الصفحات والدخول المباشر والتحكم في الإظهار/الإخفاء -->
+                    <div id="tab-pages" class="admin-tab-panel space-y-5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <h4 class="text-base sm:text-lg font-black text-slate-900 dark:text-white">الدخول المباشر والتحكم في كل صفحات الموقع</h4>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">اضغط على "دخول الصفحة" للانتقال الفوري إليها، أو تحكم في إظهارها وإخفائها للزوار.</p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="admin-pages-grid">
+                            <!-- صفحة 1: شاشة البداية واللمبة -->
+                            <div class="bg-slate-50 dark:bg-[#070B19] border border-slate-200 dark:border-slate-800 rounded-2xl p-4 flex flex-col justify-between gap-4">
+                                <div>
+                                    <div class="flex items-center justify-between mb-2">
+                                        <span class="text-2xl">💡</span>
+                                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-brandCyan/15 text-brandBlue dark:text-brandCyan">بوابة البداية</span>
+                                    </div>
+                                    <h5 class="font-extrabold text-slate-900 dark:text-white text-sm">1. شاشة البداية واللمبة التفاعلية</h5>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">شاشة اللوجو المتوهج (تِكّة ذكاء) التي تضيء وتنطفئ عند فتح الموقع.</p>
+                                </div>
+                                <button type="button" onclick="navigateToSitePage('splash')" class="w-full bg-brandBlue hover:bg-brandBlue/90 text-white text-xs font-extrabold py-2.5 rounded-xl transition-all cursor-pointer">
+                                    دخول الصفحة الآن ↗
+                                </button>
+                            </div>
+
+                            <!-- صفحة 2: بوابة تسجيل دخول الزوار -->
+                            <div class="bg-slate-50 dark:bg-[#070B19] border border-slate-200 dark:border-slate-800 rounded-2xl p-4 flex flex-col justify-between gap-4">
+                                <div>
+                                    <div class="flex items-center justify-between mb-2">
+                                        <span class="text-2xl">🚪</span>
+                                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-600 dark:text-brandGold">تسجيل البيانات</span>
+                                    </div>
+                                    <h5 class="font-extrabold text-slate-900 dark:text-white text-sm">2. بوابة تسجيل الزوار</h5>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">نموذج إدخال الاسم الكامل، البريد الإلكتروني، الهاتف، وكلمة المرور.</p>
+                                </div>
+                                <button type="button" onclick="navigateToSitePage('gate')" class="w-full bg-brandBlue hover:bg-brandBlue/90 text-white text-xs font-extrabold py-2.5 rounded-xl transition-all cursor-pointer">
+                                    دخول الصفحة الآن ↗
+                                </button>
+                            </div>
+
+                            <!-- صفحة 3: الصفحة الرئيسية (Hero) -->
+                            <div class="bg-slate-50 dark:bg-[#070B19] border border-slate-200 dark:border-slate-800 rounded-2xl p-4 flex flex-col justify-between gap-4">
+                                <div>
+                                    <div class="flex items-center justify-between mb-2">
+                                        <span class="text-2xl">🏠</span>
+                                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">أساسية</span>
+                                    </div>
+                                    <h5 class="font-extrabold text-slate-900 dark:text-white text-sm">3. الواجهة الرئيسية لإبراهيم</h5>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">البطاقة التعريفية، تاريخ الميلاد (23/10/2012)، واللوجو التفاعلي.</p>
+                                </div>
+                                <button type="button" onclick="navigateToSitePage('hero')" class="w-full bg-brandBlue hover:bg-brandBlue/90 text-white text-xs font-extrabold py-2.5 rounded-xl transition-all cursor-pointer">
+                                    دخول الصفحة الآن ↗
+                                </button>
+                            </div>
+
+                            <!-- صفحة 4: قسم قناة يوتيوب -->
+                            <div class="bg-slate-50 dark:bg-[#070B19] border border-slate-200 dark:border-slate-800 rounded-2xl p-4 flex flex-col justify-between gap-4">
+                                <div>
+                                    <div class="flex items-center justify-between mb-2">
+                                        <span class="text-2xl">▶️</span>
+                                        <label class="inline-flex items-center gap-1.5 cursor-pointer text-xs font-bold text-slate-600 dark:text-slate-300">
+                                            <input type="checkbox" checked onchange="toggleSectionVisibility('youtube-channel', this.checked)" class="accent-brandBlue w-4 h-4 rounded">
+                                            <span>مفعّلة</span>
+                                        </label>
+                                    </div>
+                                    <h5 class="font-extrabold text-slate-900 dark:text-white text-sm">4. قسم قناة يوتيوب (تِكّة ذكاء)</h5>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">مشغل فيديو الخديوي إسماعيل (3 إعدادي 2027) والفيديوهات المضافة.</p>
+                                </div>
+                                <button type="button" onclick="navigateToSitePage('youtube-channel')" class="w-full bg-brandBlue hover:bg-brandBlue/90 text-white text-xs font-extrabold py-2.5 rounded-xl transition-all cursor-pointer">
+                                    دخول الصفحة الآن ↗
+                                </button>
+                            </div>
+
+                            <!-- صفحة 5: قسم من أنا والمدرسة -->
+                            <div class="bg-slate-50 dark:bg-[#070B19] border border-slate-200 dark:border-slate-800 rounded-2xl p-4 flex flex-col justify-between gap-4">
+                                <div>
+                                    <div class="flex items-center justify-between mb-2">
+                                        <span class="text-2xl">🏫</span>
+                                        <label class="inline-flex items-center gap-1.5 cursor-pointer text-xs font-bold text-slate-600 dark:text-slate-300">
+                                            <input type="checkbox" checked onchange="toggleSectionVisibility('about', this.checked)" class="accent-brandBlue w-4 h-4 rounded">
+                                            <span>مفعّلة</span>
+                                        </label>
+                                    </div>
+                                    <h5 class="font-extrabold text-slate-900 dark:text-white text-sm">5. قسم مسيرتي وهواياتي</h5>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">مدرسة بدر المباركة الخاصة، شغف البرمجة، واحتراف الشطرنج.</p>
+                                </div>
+                                <button type="button" onclick="navigateToSitePage('about')" class="w-full bg-brandBlue hover:bg-brandBlue/90 text-white text-xs font-extrabold py-2.5 rounded-xl transition-all cursor-pointer">
+                                    دخول الصفحة الآن ↗
+                                </button>
+                            </div>
+
+                            <!-- صفحة 6: ركن تحدي الشطرنج والأكواد -->
+                            <div class="bg-slate-50 dark:bg-[#070B19] border border-slate-200 dark:border-slate-800 rounded-2xl p-4 flex flex-col justify-between gap-4">
+                                <div>
+                                    <div class="flex items-center justify-between mb-2">
+                                        <span class="text-2xl">♟️</span>
+                                        <label class="inline-flex items-center gap-1.5 cursor-pointer text-xs font-bold text-slate-600 dark:text-slate-300">
+                                            <input type="checkbox" checked onchange="toggleSectionVisibility('hobbies-corner', this.checked)" class="accent-brandBlue w-4 h-4 rounded">
+                                            <span>مفعّلة</span>
+                                        </label>
+                                    </div>
+                                    <h5 class="font-extrabold text-slate-900 dark:text-white text-sm">6. ركن الشطرنج وإصلاح الأكواد</h5>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">لعبة الشطرنج، لغز تِكّة ذكاء، ولعبة إصلاح الأخطاء بـ 5 لغات.</p>
+                                </div>
+                                <button type="button" onclick="navigateToSitePage('hobbies-corner')" class="w-full bg-brandBlue hover:bg-brandBlue/90 text-white text-xs font-extrabold py-2.5 rounded-xl transition-all cursor-pointer">
+                                    دخول الصفحة الآن ↗
+                                </button>
+                            </div>
+
+                            <!-- صفحة 7: قسم باقات الاشتراك والمحفظة -->
+                            <div class="bg-slate-50 dark:bg-[#070B19] border border-slate-200 dark:border-slate-800 rounded-2xl p-4 flex flex-col justify-between gap-4">
+                                <div>
+                                    <div class="flex items-center justify-between mb-2">
+                                        <span class="text-2xl">💳</span>
+                                        <label class="inline-flex items-center gap-1.5 cursor-pointer text-xs font-bold text-slate-600 dark:text-slate-300">
+                                            <input type="checkbox" checked onchange="toggleSectionVisibility('subscriptions-section', this.checked)" class="accent-brandBlue w-4 h-4 rounded">
+                                            <span>مفعّلة</span>
+                                        </label>
+                                    </div>
+                                    <h5 class="font-extrabold text-slate-900 dark:text-white text-sm">7. باقات الاشتراك والمحفظة</h5>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">أسعار الشهر (125) والترم (550) والسنة (1100) ورقم المحفظة.</p>
+                                </div>
+                                <button type="button" onclick="navigateToSitePage('subscriptions-section')" class="w-full bg-brandBlue hover:bg-brandBlue/90 text-white text-xs font-extrabold py-2.5 rounded-xl transition-all cursor-pointer">
+                                    دخول الصفحة الآن ↗
+                                </button>
+                            </div>
+
+                            <!-- صفحة 8: قسم تواصل معي -->
+                            <div class="bg-slate-50 dark:bg-[#070B19] border border-slate-200 dark:border-slate-800 rounded-2xl p-4 flex flex-col justify-between gap-4">
+                                <div>
+                                    <div class="flex items-center justify-between mb-2">
+                                        <span class="text-2xl">✉️</span>
+                                        <label class="inline-flex items-center gap-1.5 cursor-pointer text-xs font-bold text-slate-600 dark:text-slate-300">
+                                            <input type="checkbox" checked onchange="toggleSectionVisibility('contact-section', this.checked)" class="accent-brandBlue w-4 h-4 rounded">
+                                            <span>مفعّلة</span>
+                                        </label>
+                                    </div>
+                                    <h5 class="font-extrabold text-slate-900 dark:text-white text-sm">8. صفحة تواصل مع إبراهيم</h5>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">نموذج إرسال الرسائل المباشرة ورقم التواصل 01122251199.</p>
+                                </div>
+                                <button type="button" onclick="navigateToSitePage('contact-section')" class="w-full bg-brandBlue hover:bg-brandBlue/90 text-white text-xs font-extrabold py-2.5 rounded-xl transition-all cursor-pointer">
+                                    دخول الصفحة الآن ↗
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- التبويب 2: سجل الزوار المسجلين -->
+                    <div id="tab-visitors" class="admin-tab-panel hidden space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-3">
+                            <div>
+                                <h4 class="text-base sm:text-lg font-black text-slate-900 dark:text-white">قاعدة بيانات الزوار المسجلين</h4>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">كل من قام بتسجيل بياناته لدخول موقعك يظهر هنا فوراً.</p>
+                            </div>
+                            <div class="flex items-center gap-2 w-full sm:w-auto">
+                                <input type="text" id="admin-search-input" placeholder="ابحث بالاسم أو الهاتف..."
+                                    class="flex-grow sm:w-64 bg-slate-50 dark:bg-[#070B19] border border-slate-300 dark:border-slate-700 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-slate-900 dark:text-white outline-none focus:border-brandCyan">
+                                <button type="button" onclick="exportVisitorsCSV()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl shrink-0 cursor-pointer">
+                                    تصدير Excel 📥
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800">
+                            <table class="w-full text-right border-collapse">
+                                <thead>
+                                    <tr class="bg-slate-100 dark:bg-[#070B19] text-slate-700 dark:text-slate-300 text-xs sm:text-sm border-b border-slate-200 dark:border-slate-800">
+                                        <th class="p-3 font-extrabold">#</th>
+                                        <th class="p-3 font-extrabold">الاسم الكامل</th>
+                                        <th class="p-3 font-extrabold">البريد الإلكتروني</th>
+                                        <th class="p-3 font-extrabold">رقم الهاتف</th>
+                                        <th class="p-3 font-extrabold">المادة والسنة</th>
+                                        <th class="p-3 font-extrabold">كلمة المرور</th>
+                                        <th class="p-3 font-extrabold">وقت الدخول</th>
+                                        <th class="p-3 font-extrabold">إجراء</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="visitors-table-body" class="divide-y divide-slate-200 dark:divide-slate-800/70 text-xs sm:text-sm">
+                                    <tr>
+                                        <td colspan="8" class="p-8 text-center text-slate-500 dark:text-slate-400">جاري تحميل بيانات الزوار...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- التبويب 3: إدارة الفيديوهات والإعلانات -->
+                    <div id="tab-content" class="admin-tab-panel hidden space-y-6">
+                        <!-- تعديل الإعلان العاجل في أعلى الموقع -->
+                        <div class="bg-slate-50 dark:bg-[#070B19] border border-slate-200 dark:border-slate-800 rounded-2xl p-5">
+                            <h4 class="text-base font-black text-slate-900 dark:text-white mb-1">📢 تعديل شريط الإعلان / رسالة الترحيب العلوية</h4>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">اكتب رسالة تظهر لجميع الزوار في الشريط العلوي للموقع (مثل موعد نزول فيديو جديد).</p>
+                            <form id="announcement-form" class="flex flex-col sm:flex-row gap-3">
+                                <input type="text" id="new-announcement-input" required placeholder="مثال: انتظروا حلقة جديدة في التاريخ لتالتة إعدادي يوم الجمعة الساعة 8 مساءً! 🔥"
+                                    class="flex-grow bg-white dark:bg-brandCard border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-2.5 text-sm text-slate-900 dark:text-white outline-none focus:border-brandCyan">
+                                <button type="submit" class="bg-brandBlue hover:bg-brandBlue/90 text-white font-extrabold px-5 py-2.5 rounded-xl text-xs sm:text-sm shrink-0 cursor-pointer">
+                                    نشر الإعلان الآن ✨
+                                </button>
+                            </form>
+                        </div>
+
+                        <!-- إضافة فيديو يوتيوب جديد للقسم -->
+                        <div class="bg-slate-50 dark:bg-[#070B19] border border-slate-200 dark:border-slate-800 rounded-2xl p-5">
+                            <h4 class="text-base font-black text-slate-900 dark:text-white mb-1">▶️ إضافة فيديو يوتيوب جديد لقناة تِكّة ذكاء</h4>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">ضع رابط أي فيديو من قناتك وعنوانه ليظهر مباشرة للزوار في قسم يوتيوب.</p>
+                            <form id="add-video-form" class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+                                <div class="sm:col-span-5">
+                                    <input type="text" id="yt-video-title" required placeholder="عنوان الفيديو (مثال: شرح درس محمد علي)"
+                                        class="w-full bg-white dark:bg-brandCard border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-2.5 text-sm text-slate-900 dark:text-white outline-none focus:border-brandCyan">
+                                </div>
+                                <div class="sm:col-span-5">
+                                    <input type="url" id="yt-video-url" required placeholder="رابط الفيديو (https://youtu.be/...)" dir="ltr"
+                                        class="w-full bg-white dark:bg-brandCard border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-2.5 text-sm text-slate-900 dark:text-white outline-none focus:border-brandCyan text-right">
+                                </div>
+                                <div class="sm:col-span-2">
+                                    <button type="submit" class="w-full h-full bg-red-600 hover:bg-red-700 text-white font-extrabold py-2.5 px-4 rounded-xl text-xs sm:text-sm cursor-pointer">
+                                        إضافة +
+                                    </button>
+                                </div>
+                            </form>
+
+                            <!-- قائمة الفيديوهات المضافة للتحكم بها -->
+                            <div id="admin-videos-list" class="mt-4 space-y-2"></div>
+                        </div>
+                    </div>
+
+                    <!-- التبويب 4: صندوق رسائل الزوار -->
+                    <div id="tab-inbox" class="admin-tab-panel hidden space-y-4">
+                        <div>
+                            <h4 class="text-base sm:text-lg font-black text-slate-900 dark:text-white">📩 صندوق الرسائل الواردة من الزوار</h4>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">الرسائل التي يرسلها الزوار لك من قسم "تواصل مع إبراهيم".</p>
+                        </div>
+                        <div id="admin-messages-list" class="space-y-3">
+                            <p class="text-center text-slate-500 dark:text-slate-400 py-8 text-sm">لا توجد رسائل واردة حتى الآن.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- 4. البرمجة والتفاعل وربط قاعدة البيانات (Firebase)        -->
+    <!-- ========================================================= -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc, onSnapshot, doc, setDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // تهيئة إعدادات Firebase
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'smart-flick-ibrahim';
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        let visitorsList = [];
+        let messagesList = [];
+        let extraVideosList = [];
+
+        // إدارة الوضع المشمس (Light) والمظلم (Dark)
+        function applyTheme(isDark) {
+            const html = document.documentElement;
+            const icons = document.querySelectorAll('.theme-icon');
+            const labels = document.querySelectorAll('.theme-label');
+
+            if (isDark) {
+                html.classList.add('dark');
+                icons.forEach(el => el.textContent = '☀️');
+                labels.forEach(el => el.textContent = 'الوضع المشمس');
+            } else {
+                html.classList.remove('dark');
+                icons.forEach(el => el.textContent = '🌙');
+                labels.forEach(el => el.textContent = 'الوضع المظلم');
+            }
+        }
+
+        window.toggleTheme = function() {
+            const isCurrentlyDark = document.documentElement.classList.contains('dark');
+            const nextIsDark = !isCurrentlyDark;
+            applyTheme(nextIsDark);
+            try {
+                localStorage.setItem('smart_flick_theme', nextIsDark ? 'dark' : 'light');
+            } catch (e) {}
+            showToast(nextIsDark ? 'تم تفعيل الوضع المظلم 🌙' : 'تم تفعيل الوضع المشمس ☀️', 'info');
+        };
+
+        // استعادة الوضع المحفوظ
+        try {
+            const savedTheme = localStorage.getItem('smart_flick_theme');
+            if (savedTheme === 'light') {
+                applyTheme(false);
+            } else {
+                applyTheme(true);
+            }
+        } catch (e) {
+            applyTheme(true);
+        }
+
+        // دالة إظهار الإشعارات
+        window.showToast = function(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            const colors = {
+                success: 'bg-emerald-950/95 border-emerald-500/50 text-emerald-200',
+                error: 'bg-red-950/95 border-red-500/50 text-red-200',
+                info: 'bg-slate-900/95 border-brandCyan/50 text-white'
+            };
+
+            toast.className = `pointer-events-auto border ${colors[type] || colors.info} px-4 py-3 rounded-2xl shadow-xl backdrop-blur-md text-xs sm:text-sm font-bold flex items-center justify-between gap-3 transition-all duration-300`;
+            toast.innerHTML = `<span>${message}</span>`;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(-10px)';
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        };
+
+        // نسخ رقم التواصل أو المحفظة
+        window.copyToClipboard = function(text, labelText = 'تم النسخ') {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(() => {
+                    showToast(`${labelText}: ${text} 📋`, 'success');
+                }).catch(() => {
+                    showToast(`الرقم: ${text}`, 'info');
+                });
+            } else {
+                showToast(`الرقم: ${text}`, 'info');
+            }
+        };
+
+        // اختيار باقة اشتراك وتعبئة نموذج التواصل تلقائياً
+        window.selectSubscriptionPlan = function(planName) {
+            const topicSelect = document.getElementById('msg-topic');
+            const bodyTextarea = document.getElementById('msg-body');
+            if (topicSelect) topicSelect.value = 'اشتراك في الباقات';
+            if (bodyTextarea) {
+                bodyTextarea.value = `أرغب في الاشتراك في ${planName} وتم التحويل على المحفظة (01010111046).`;
+            }
+            const contactSec = document.getElementById('contact-section');
+            if (contactSec) contactSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            showToast(`تم تحديد ${planName} — أكمل بياناتك وأرسل الرسالة 💳`, 'success');
+        };
+
+        // الانتقال من شاشة الشعار إلى نموذج تسجيل الزائر
+        window.showRegistrationGate = function() {
+            document.getElementById('splash-welcome-box').classList.add('hidden');
+            document.getElementById('login-card').classList.remove('hidden');
+        };
+
+        // تهيئة Firebase
+        async function initFirebase() {
+            if (!firebaseConfig) return;
+            try {
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                if (initialAuthToken) {
+                    await signInWithCustomToken(auth, initialAuthToken);
+                } else {
+                    await signInAnonymously(auth);
+                }
+
+                onAuthStateChanged(auth, (user) => {
+                    currentUser = user;
+                    if (user) {
+                        listenToVisitors();
+                        listenToMessages();
+                        listenToSiteContent();
+                    }
+                });
+            } catch (err) {
+                console.error("Firebase init error:", err);
+            }
+        }
+
+        // الاستماع الفوري للزوار في Firestore
+        function listenToVisitors() {
+            if (!db || !currentUser) return;
+            const visitorsCol = collection(db, 'artifacts', appId, 'public', 'data', 'visitors');
+            
+            onSnapshot(visitorsCol, (snapshot) => {
+                const fetched = [];
+                snapshot.forEach((docSnap) => {
+                    fetched.push({ id: docSnap.id, ...docSnap.data() });
+                });
+                fetched.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+                visitorsList = fetched;
+                renderVisitorsTable();
+            }, (error) => {
+                console.error("Error fetching visitors:", error);
+            });
+        }
+
+        // الاستماع لرسائل الزوار في Firestore
+        function listenToMessages() {
+            if (!db || !currentUser) return;
+            const msgsCol = collection(db, 'artifacts', appId, 'public', 'data', 'messages');
+            onSnapshot(msgsCol, (snapshot) => {
+                const fetched = [];
+                snapshot.forEach((docSnap) => {
+                    fetched.push({ id: docSnap.id, ...docSnap.data() });
+                });
+                fetched.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+                messagesList = fetched;
+                renderMessagesList();
+            }, (err) => console.error("Error fetching messages:", err));
+        }
+
+        // الاستماع للفيديوهات الإضافية وإعلان الموقع
+        function listenToSiteContent() {
+            if (!db || !currentUser) return;
+            const videosCol = collection(db, 'artifacts', appId, 'public', 'data', 'videos');
+            onSnapshot(videosCol, (snapshot) => {
+                const fetched = [];
+                snapshot.forEach((docSnap) => {
+                    fetched.push({ id: docSnap.id, ...docSnap.data() });
+                });
+                fetched.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+                extraVideosList = fetched;
+                renderExtraVideos();
+            }, (err) => console.error("Error fetching videos:", err));
+
+            const settingsDoc = doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'siteConfig');
+            onSnapshot(settingsDoc, (docSnap) => {
+                if (docSnap.exists()) {
+                    const data = docSnap.data();
+                    if (data.announcement) {
+                        const annEl = document.getElementById('site-announcement-text');
+                        if (annEl) annEl.textContent = data.announcement;
+                    }
+                }
+            }, (err) => console.error("Error fetching settings:", err));
+        }
+
+        // عرض جدول الزوار في لوحة إبراهيم
+        function renderVisitorsTable(filterText = '') {
+            const tbody = document.getElementById('visitors-table-body');
+            const countEl = document.getElementById('visitors-count');
+            if (!tbody || !countEl) return;
+
+            const query = filterText.trim().toLowerCase();
+            const filtered = query
+                ? visitorsList.filter(v =>
+                    (v.fullName || '').toLowerCase().includes(query) ||
+                    (v.email || '').toLowerCase().includes(query) ||
+                    (v.phone || '').toLowerCase().includes(query) ||
+                    (v.subject || '').toLowerCase().includes(query) ||
+                    (v.grade || '').toLowerCase().includes(query)
+                )
+                : visitorsList;
+
+            countEl.textContent = visitorsList.length;
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="8" class="p-8 text-center text-slate-500 dark:text-slate-400">لا توجد بيانات مطابقة حالياً.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map((v, index) => `
+                <tr class="hover:bg-slate-100/70 dark:hover:bg-slate-800/40 transition-colors">
+                    <td class="p-3 text-slate-500 dark:text-slate-400 font-bold">${index + 1}</td>
+                    <td class="p-3 font-extrabold text-slate-900 dark:text-white">${escapeHTML(v.fullName || '')}</td>
+                    <td class="p-3 text-brandBlue dark:text-brandCyan font-poppins" dir="ltr">${escapeHTML(v.email || '')}</td>
+                    <td class="p-3 text-slate-700 dark:text-slate-200 font-poppins" dir="ltr">${escapeHTML(v.phone || '')}</td>
+                    <td class="p-3 text-emerald-700 dark:text-emerald-400 font-bold text-xs">${escapeHTML(v.subject || '—')} • ${escapeHTML(v.grade || '—')}</td>
+                    <td class="p-3 text-amber-600 dark:text-brandGold font-mono font-bold" dir="ltr">${escapeHTML(v.password || '')}</td>
+                    <td class="p-3 text-slate-500 dark:text-slate-400 text-xs">${escapeHTML(v.formattedDate || '')}</td>
+                    <td class="p-3">
+                        <button type="button" onclick="deleteVisitorRecord('${v.id}')" class="text-red-500 hover:bg-red-500/15 px-2.5 py-1 rounded-lg text-xs font-bold cursor-pointer">
+                            حذف
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        window.deleteVisitorRecord = async function(id) {
+            if (!id) return;
+            try {
+                if (db && currentUser) {
+                    await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'visitors', id));
+                } else {
+                    visitorsList = visitorsList.filter(v => v.id !== id);
+                    renderVisitorsTable();
+                }
+                showToast('تم حذف سجل الزائر بنجاح.', 'info');
+            } catch (e) {
+                console.error(e);
+            }
+        };
+
+        window.exportVisitorsCSV = function() {
+            if (visitorsList.length === 0) {
+                showToast('لا توجد بيانات زوار لتصديرها حالياً.', 'error');
+                return;
+            }
+            const headers = ['الاسم الكامل', 'البريد الإلكتروني', 'رقم الهاتف', 'المادة', 'السنة الدراسية', 'كلمة المرور', 'وقت الدخول'];
+            const rows = visitorsList.map(v => [
+                `"${(v.fullName || '').replace(/"/g, '""')}"`,
+                `"${(v.email || '').replace(/"/g, '""')}"`,
+                `"${(v.phone || '').replace(/"/g, '""')}"`,
+                `"${(v.subject || '').replace(/"/g, '""')}"`,
+                `"${(v.grade || '').replace(/"/g, '""')}"`,
+                `"${(v.password || '').replace(/"/g, '""')}"`,
+                `"${(v.formattedDate || '').replace(/"/g, '""')}"`
+            ].join(','));
+            const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'زوار_موقع_تكة_ذكاء.csv';
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('تم تحميل ملف الزوار بنجاح! 📥', 'success');
+        };
+
+        function escapeHTML(str) {
+            return String(str).replace(/[&<>"']/g, function(m) {
+                return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[m];
+            });
+        }
+
+        // استخراج معرف فيديو يوتيوب من أي رابط
+        function extractYouTubeId(url) {
+            const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=)([^#&?]*).*/;
+            const match = url.match(regExp);
+            return (match && match[2].length === 11) ? match[2] : null;
+        }
+
+        // عرض الفيديوهات الإضافية في الموقع وفي لوحة الإدارة
+        function renderExtraVideos() {
+            const container = document.getElementById('extra-videos-container');
+            const listEl = document.getElementById('extra-videos-list');
+            const adminListEl = document.getElementById('admin-videos-list');
+            const countEl = document.getElementById('videos-count');
+
+            if (countEl) countEl.textContent = 1 + extraVideosList.length;
+
+            if (extraVideosList.length === 0) {
+                if (container) container.classList.add('hidden');
+                if (adminListEl) adminListEl.innerHTML = `<p class="text-xs text-slate-500">لا توجد فيديوهات إضافية مضافة بعد.</p>`;
+                return;
+            }
+
+            if (container) container.classList.remove('hidden');
+            if (listEl) {
+                listEl.innerHTML = extraVideosList.map(vid => `
+                    <div class="bg-slate-900 rounded-2xl overflow-hidden shadow-md border border-slate-200 dark:border-slate-800 flex flex-col">
+                        <div class="aspect-video bg-black">
+                            <iframe class="w-full h-full" src="https://www.youtube.com/embed/${escapeHTML(vid.videoId)}" title="${escapeHTML(vid.title)}" frameborder="0" allowfullscreen></iframe>
+                        </div>
+                        <div class="p-3.5 text-white">
+                            <h4 class="font-bold text-sm line-clamp-2">${escapeHTML(vid.title)}</h4>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            if (adminListEl) {
+                adminListEl.innerHTML = extraVideosList.map(vid => `
+                    <div class="flex items-center justify-between bg-white dark:bg-brandCard border border-slate-200 dark:border-slate-800 px-3.5 py-2.5 rounded-xl text-xs">
+                        <span class="font-bold text-slate-800 dark:text-slate-200 truncate max-w-[70%]">🎬 ${escapeHTML(vid.title)}</span>
+                        <button type="button" onclick="deleteExtraVideo('${vid.id}')" class="text-red-500 hover:underline font-bold cursor-pointer">حذف الفيديو</button>
+                    </div>
+                `).join('');
+            }
+        }
+
+        window.deleteExtraVideo = async function(id) {
+            try {
+                if (db && currentUser) {
+                    await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'videos', id));
+                } else {
+                    extraVideosList = extraVideosList.filter(v => v.id !== id);
+                    renderExtraVideos();
+                }
+                showToast('تم حذف الفيديو من القائمة.', 'info');
+            } catch (e) {
+                console.error(e);
+            }
+        };
+
+        // عرض رسائل الزوار في صندوق الوارد الإداري
+        function renderMessagesList() {
+            const listEl = document.getElementById('admin-messages-list');
+            const countEl = document.getElementById('messages-count');
+            if (countEl) countEl.textContent = messagesList.length;
+            if (!listEl) return;
+
+            if (messagesList.length === 0) {
+                listEl.innerHTML = `<p class="text-center text-slate-500 dark:text-slate-400 py-8 text-sm">لا توجد رسائل واردة حتى الآن.</p>`;
+                return;
+            }
+
+            listEl.innerHTML = messagesList.map(m => `
+                <div class="bg-slate-50 dark:bg-[#070B19] border border-slate-200 dark:border-slate-800 rounded-2xl p-4 space-y-2">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <span class="font-extrabold text-slate-900 dark:text-white text-sm">${escapeHTML(m.senderName || 'زائر')}</span>
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-brandBlue/15 text-brandBlue dark:text-brandCyan">${escapeHTML(m.topic || '')}</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="text-[11px] text-slate-500">${escapeHTML(m.formattedDate || '')}</span>
+                            <button type="button" onclick="deleteMessage('${m.id}')" class="text-red-500 hover:underline text-xs font-bold cursor-pointer">حذف</button>
+                        </div>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">${escapeHTML(m.body || '')}</p>
+                </div>
+            `).join('');
+        }
+
+        window.deleteMessage = async function(id) {
+            try {
+                if (db && currentUser) {
+                    await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'messages', id));
+                } else {
+                    messagesList = messagesList.filter(m => m.id !== id);
+                    renderMessagesList();
+                }
+                showToast('تم حذف الرسالة.', 'info');
+            } catch (e) {
+                console.error(e);
+            }
+        };
+
+        // البحث داخل لوحة الإدارة
+        document.getElementById('admin-search-input').addEventListener('input', (e) => {
+            renderVisitorsTable(e.target.value);
+        });
+
+        // إرسال رسالة لإبراهيم من قسم تواصل معي
+        const contactFormEl = document.getElementById('contact-ibrahim-form');
+        if (contactFormEl) {
+            contactFormEl.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const senderName = document.getElementById('msg-sender-name').value.trim();
+                const topic = document.getElementById('msg-topic').value;
+                const body = document.getElementById('msg-body').value.trim();
+                if (!senderName || !body) return;
+
+                const msgRecord = {
+                    id: 'local_' + Date.now(),
+                    senderName,
+                    topic,
+                    body,
+                    formattedDate: new Date().toLocaleString('ar-EG', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }),
+                    timestamp: Date.now()
+                };
+
+                try {
+                    if (db && currentUser) {
+                        await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'messages'), msgRecord);
+                    } else {
+                        messagesList.unshift(msgRecord);
+                        renderMessagesList();
+                    }
+                    contactFormEl.reset();
+                    showToast('تم إرسال رسالتك إلى إبراهيم محمود بنجاح! 📩', 'success');
+                } catch (err) {
+                    console.error(err);
+                }
+            });
+        }
+
+        // نشر إعلان جديد من لوحة الإدارة
+        document.getElementById('announcement-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const text = document.getElementById('new-announcement-input').value.trim();
+            if (!text) return;
+
+            document.getElementById('site-announcement-text').textContent = text;
+            try {
+                if (db && currentUser) {
+                    await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'siteConfig'), { announcement: text }, { merge: true });
+                }
+                showToast('تم تحديث شريط الإعلان في أعلى الموقع! 📢', 'success');
+            } catch (err) {
+                console.error(err);
+            }
+        });
+
+        // إضافة فيديو يوتيوب من لوحة الإدارة
+        document.getElementById('add-video-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const title = document.getElementById('yt-video-title').value.trim();
+            const url = document.getElementById('yt-video-url').value.trim();
+            const videoId = extractYouTubeId(url);
+
+            if (!videoId) {
+                showToast('يرجى إدخال رابط يوتيوب صحيح!', 'error');
+                return;
+            }
+
+            const newVid = {
+                id: 'vid_' + Date.now(),
+                title,
+                url,
+                videoId,
+                timestamp: Date.now()
+            };
+
+            try {
+                if (db && currentUser) {
+                    await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'videos'), newVid);
+                } else {
+                    extraVideosList.unshift(newVid);
+                    renderExtraVideos();
+                }
+                document.getElementById('add-video-form').reset();
+                showToast('تمت إضافة الفيديو إلى قسم يوتيوب بنجاح! 🎬', 'success');
+            } catch (err) {
+                console.error(err);
+            }
+        });
+
+        // التحكم التفاعلي في لمبة شاشة البداية (تنور وتقفل)
+        const bulbBtn = document.getElementById('interactive-bulb-btn');
+        const mainLogoSvg = document.getElementById('main-logo-svg');
+        const bulbStatusText = document.getElementById('bulb-status-text');
+        const bulbStatusDot = document.getElementById('bulb-status-dot');
+        const ambientLight = document.getElementById('ambient-light');
+        let bulbMode = 'auto';
+
+        bulbBtn.addEventListener('click', () => {
+            if (bulbMode === 'auto' || bulbMode === 'on') {
+                bulbMode = 'off';
+                mainLogoSvg.classList.remove('animate-flicker', 'bulb-glow-on');
+                mainLogoSvg.classList.add('bulb-glow-off');
+                bulbStatusText.textContent = 'اللمبة مطفأة الآن • اضغط لإشعال الذكاء 💡';
+                bulbStatusText.className = 'text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-bold';
+                bulbStatusDot.className = 'w-2.5 h-2.5 rounded-full bg-slate-400 dark:bg-slate-600';
+                ambientLight.style.opacity = '0.1';
+            } else {
+                bulbMode = 'on';
+                mainLogoSvg.classList.remove('bulb-glow-off');
+                mainLogoSvg.classList.add('bulb-glow-on');
+                bulbStatusText.textContent = 'اللمبة مضيئة بالكامل ⚡ تِكّة ذكاء!';
+                bulbStatusText.className = 'text-xs sm:text-sm text-amber-600 dark:text-brandGold font-bold';
+                bulbStatusDot.className = 'w-2.5 h-2.5 rounded-full bg-brandGold animate-ping';
+                ambientLight.style.opacity = '1';
+            }
+        });
+
+        // إظهار / إخفاء كلمة المرور
+        const passInput = document.getElementById('v-password');
+        const togglePassBtn = document.getElementById('toggle-pass-btn');
+        togglePassBtn.addEventListener('click', () => {
+            if (passInput.type === 'password') {
+                passInput.type = 'text';
+                togglePassBtn.textContent = 'إخفاء';
+            } else {
+                passInput.type = 'password';
+                togglePassBtn.textContent = 'إظهار';
+            }
+        });
+
+        // معالجة نموذج تسجيل دخول الزائر
+        const visitorForm = document.getElementById('visitor-form');
+        const submitBtn = document.getElementById('submit-visitor-btn');
+
+        visitorForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const fullName = document.getElementById('v-name').value.trim();
+            const email = document.getElementById('v-email').value.trim();
+            const phone = document.getElementById('v-phone').value.trim();
+            const subject = document.getElementById('v-subject').value;
+            const grade = document.getElementById('v-grade').value;
+            const password = document.getElementById('v-password').value.trim();
+
+            if (!fullName || !email || !phone || !subject || !grade || !password) {
+                showToast('يرجى ملء جميع الحقول المطلوبة للدخول.', 'error');
+                return;
+            }
+
+            mainLogoSvg.classList.remove('animate-flicker', 'bulb-glow-off');
+            mainLogoSvg.classList.add('bulb-glow-on');
+
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = `<span>جاري تسجيل الدخول...</span>`;
+
+            const now = new Date();
+            const formattedDate = now.toLocaleString('ar-EG', {
+                year: 'numeric',
+                month: 'short',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+
+            const visitorRecord = {
+                fullName,
+                email,
+                phone,
+                subject,
+                grade,
+                password,
+                formattedDate,
+                timestamp: Date.now()
+            };
+
+            try {
+                if (db && currentUser) {
+                    const visitorsCol = collection(db, 'artifacts', appId, 'public', 'data', 'visitors');
+                    await addDoc(visitorsCol, visitorRecord);
+                } else {
+                    visitorsList.unshift(visitorRecord);
+                    renderVisitorsTable();
+                }
+
+                showToast(`أهلاً بك يا ${fullName}! تم تسجيل دخولك بنجاح 💡`, 'success');
+                setTimeout(() => {
+                    enterWebsite(fullName);
+                }, 600);
+            } catch (err) {
+                console.error("Error saving visitor:", err);
+                showToast('حدث خطأ أثناء حفظ البيانات، يرجى المحاولة مرة أخرى.', 'error');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = `
+                    <span>تأكيد الدخول إلى الموقع</span>
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                    </svg>
+                `;
+            }
+        });
+
+        // الانتقال للموقع الرئيسي بعد تسجيل الدخول
+        window.enterWebsite = function(visitorName) {
+            const splash = document.getElementById('splash-gate');
+            const mainSite = document.getElementById('main-website');
+            const nameBadge = document.getElementById('welcome-visitor-name');
+            const contactNameInput = document.getElementById('msg-sender-name');
+
+            if (nameBadge) nameBadge.textContent = visitorName;
+            if (contactNameInput && !contactNameInput.value) {
+                contactNameInput.value = visitorName;
+            }
+
+            splash.classList.add('opacity-0', 'pointer-events-none');
+            setTimeout(() => {
+                splash.classList.add('hidden');
+                mainSite.classList.remove('hidden');
+                mainSite.classList.add('flex');
+                setTimeout(() => mainSite.classList.remove('opacity-0'), 40);
+            }, 500);
+        };
+
+        // تسجيل الخروج والعودة للبوابة
+        window.logoutVisitor = function() {
+            const splash = document.getElementById('splash-gate');
+            const mainSite = document.getElementById('main-website');
+
+            mainSite.classList.add('opacity-0');
+            setTimeout(() => {
+                mainSite.classList.add('hidden');
+                mainSite.classList.remove('flex');
+                splash.classList.remove('hidden', 'opacity-0', 'pointer-events-none');
+                document.getElementById('splash-welcome-box').classList.remove('hidden');
+                document.getElementById('login-card').classList.add('hidden');
+                visitorForm.reset();
+            }, 400);
+        };
+
+        // التحكم في إضاءة اللمبة داخل الصفحة الرئيسية
+        let heroBulbOn = true;
+        window.toggleHeroBulb = function() {
+            const svg = document.getElementById('hero-logo-svg');
+            if (!svg) return;
+            heroBulbOn = !heroBulbOn;
+            if (heroBulbOn) {
+                svg.classList.remove('bulb-glow-off');
+                svg.classList.add('bulb-glow-on');
+                showToast('تم إشعال اللمبة 💡', 'info');
+            } else {
+                svg.classList.remove('bulb-glow-on');
+                svg.classList.add('bulb-glow-off');
+                showToast('تم إطفاء اللمبة 🌑', 'info');
+            }
+        };
+
+        // التحقق من إجابة لغز الشطرنج التفاعلي
+        window.checkRiddle = function(btn, isCorrect) {
+            const feedback = document.getElementById('riddle-feedback');
+            const allBtns = document.querySelectorAll('#quiz-options button');
+
+            allBtns.forEach(b => {
+                b.classList.remove('border-emerald-500', 'bg-emerald-500/15', 'text-emerald-600', 'dark:text-emerald-400', 'border-red-500', 'bg-red-500/15', 'text-red-600', 'dark:text-red-400');
+            });
+
+            feedback.classList.remove('hidden', 'text-emerald-600', 'dark:text-emerald-400', 'text-red-600', 'dark:text-red-400');
+
+            if (isCorrect) {
+                btn.classList.add('border-emerald-500', 'bg-emerald-500/15', 'text-emerald-600', 'dark:text-emerald-400');
+                feedback.textContent = '🎉 إجابة صحيحة! الحصان (♞) هو القطعة الوحيدة التي تقفز فوق القطع وتتحرك على شكل حرف L.';
+                feedback.classList.add('text-emerald-600', 'dark:text-emerald-400');
+                showToast('برافو! إجابة عبقرية في الشطرنج ♟️', 'success');
+            } else {
+                btn.classList.add('border-red-500', 'bg-red-500/15', 'text-red-600', 'dark:text-red-400');
+                feedback.textContent = '❌ حاول مرة أخرى! فكّر في القطعة التي تقفز فوق باقي القطع.';
+                feedback.classList.add('text-red-600', 'dark:text-red-400');
+            }
+        };
+
+        // التحكم في نافذة لوحة الإدارة والتنقل بين الصفحات (إبراهيم محمود)
+        const ADMIN_PIN = '23102012';
+        let isAdminUnlocked = false;
+        let failedAdminAttempts = 0;
+        let adminLockUntil = 0;
+
+        // التنقل المباشر لأي صفحة في الموقع من لوحة الإدارة أو شريط الأدمن
+        window.navigateToSitePage = function(pageKey) {
+            closeAdminModal();
+            const splash = document.getElementById('splash-gate');
+            const mainSite = document.getElementById('main-website');
+
+            if (pageKey === 'splash' || pageKey === 'gate') {
+                mainSite.classList.add('hidden', 'opacity-0');
+                splash.classList.remove('hidden', 'opacity-0', 'pointer-events-none');
+                if (pageKey === 'splash') {
+                    document.getElementById('splash-welcome-box').classList.remove('hidden');
+                    document.getElementById('login-card').classList.add('hidden');
+                } else {
+                    document.getElementById('splash-welcome-box').classList.add('hidden');
+                    document.getElementById('login-card').classList.remove('hidden');
+                }
+                showToast(pageKey === 'splash' ? 'تم الدخول إلى شاشة اللمبة التفاعلية 💡' : 'تم الدخول إلى بوابة تسجيل الزوار 🚪', 'info');
+                return;
+            }
+
+            // التأكد من فتح الموقع الرئيسي أولاً إذا كان الأدمن في شاشة البداية
+            if (mainSite.classList.contains('hidden')) {
+                splash.classList.add('hidden', 'opacity-0', 'pointer-events-none');
+                mainSite.classList.remove('hidden');
+                setTimeout(() => mainSite.classList.remove('opacity-0'), 30);
+                document.getElementById('welcome-visitor-name').textContent = 'إبراهيم محمود (الأدمن 👑)';
+            }
+
+            setTimeout(() => {
+                if (pageKey === 'hero') {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                } else {
+                    const targetEl = document.getElementById(pageKey);
+                    if (targetEl) {
+                        targetEl.classList.remove('hidden');
+                        targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                }
+            }, 80);
+        };
+
+        // إظهار أو إخفاء أي قسم للزوار من لوحة الإدارة
+        window.toggleSectionVisibility = function(sectionId, isVisible) {
+            const el = document.getElementById(sectionId);
+            if (!el) return;
+            if (isVisible) {
+                el.classList.remove('hidden');
+                showToast('تم تفعيل القسم وإظهاره للزوار ✅', 'success');
+            } else {
+                el.classList.add('hidden');
+                showToast('تم إخفاء القسم عن الزوار مؤقتاً 👁️‍🗨️', 'info');
+            }
+        };
+
+        // التبديل بين تبويبات لوحة الإدارة
+        window.switchAdminTab = function(tabName) {
+            document.querySelectorAll('.admin-tab-panel').forEach(panel => panel.classList.add('hidden'));
+            document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+                btn.classList.remove('border-brandBlue', 'text-brandBlue', 'dark:text-brandCyan', 'bg-white', 'dark:bg-brandCard', 'font-extrabold');
+                btn.classList.add('border-transparent', 'text-slate-600', 'dark:text-slate-400', 'font-bold');
+            });
+
+            const activePanel = document.getElementById('tab-' + tabName);
+            const activeBtn = document.querySelector(`.admin-tab-btn[data-tab="${tabName}"]`);
+            if (activePanel) activePanel.classList.remove('hidden');
+            if (activeBtn) {
+                activeBtn.classList.remove('border-transparent', 'text-slate-600', 'dark:text-slate-400', 'font-bold');
+                activeBtn.classList.add('border-brandBlue', 'text-brandBlue', 'dark:text-brandCyan', 'bg-white', 'dark:bg-brandCard', 'font-extrabold');
+            }
+        };
+
+        window.openAdminModal = function() {
+            const modal = document.getElementById('admin-modal');
+            modal.classList.remove('hidden');
+            if (isAdminUnlocked) {
+                document.getElementById('admin-auth-view').classList.add('hidden');
+                document.getElementById('admin-dashboard-view').classList.remove('hidden');
+                document.getElementById('admin-dashboard-view').classList.add('flex');
+                renderVisitorsTable();
+                renderMessagesList();
+                renderExtraVideos();
+            } else {
+                document.getElementById('admin-auth-view').classList.remove('hidden');
+                document.getElementById('admin-dashboard-view').classList.add('hidden');
+                document.getElementById('admin-pin-input').value = '';
+            }
+        };
+
+        window.closeAdminModal = function() {
+            document.getElementById('admin-modal').classList.add('hidden');
+        };
+
+        document.getElementById('admin-pin-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const now = Date.now();
+            if (now < adminLockUntil) {
+                const remainingSec = Math.ceil((adminLockUntil - now) / 1000);
+                showToast(`تم إيقاف المحاولات مؤقتاً لأمان الموقع. انتظر ${remainingSec} ثانية.`, 'error');
+                return;
+            }
+
+            const pinInput = document.getElementById('admin-pin-input');
+            const pin = pinInput.value.trim();
+
+            if (pin === ADMIN_PIN) {
+                failedAdminAttempts = 0;
+                adminLockUntil = 0;
+                isAdminUnlocked = true;
+                document.getElementById('admin-auth-view').classList.add('hidden');
+                document.getElementById('admin-dashboard-view').classList.remove('hidden');
+                document.getElementById('admin-dashboard-view').classList.add('flex');
+                
+                // تفعيل شريط التحكم العلوي للأدمن وإدخاله للموقع مباشرة إذا كان في البوابة
+                document.getElementById('admin-quick-bar').classList.remove('hidden');
+                const mainSite = document.getElementById('main-website');
+                if (mainSite.classList.contains('hidden')) {
+                    enterWebsite('إبراهيم محمود (الأدمن 👑)');
+                }
+
+                renderVisitorsTable();
+                renderMessagesList();
+                renderExtraVideos();
+                showToast('أهلاً بك يا إبراهيم! تم تفعيل وضع الأدمن الكامل 👑', 'success');
+            } else {
+                failedAdminAttempts++;
+                pinInput.value = '';
+                if (failedAdminAttempts >= 3) {
+                    adminLockUntil = Date.now() + 30000;
+                    failedAdminAttempts = 0;
+                    showToast('كلمة المرور غير صحيحة! تم القفل المؤقت لمدة 30 ثانية.', 'error');
+                } else {
+                    showToast('كلمة المرور الإدارية غير صحيحة! حاول مرة أخرى.', 'error');
+                }
+            }
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            initFirebase();
+            initChessBoard();
+            initDebugGame();
+        });
+
+        // =========================================================
+        // محرك لعبة الشطرنج التفاعلية (ضد الذكاء الاصطناعي أو لاعبان)
+        // =========================================================
+        const PIECE_SYMBOLS = {
+            w: { k: '♔', q: '♕', r: '♖', b: '♗', n: '♘', p: '♙' },
+            b: { k: '♚', q: '♛', r: '♜', b: '♝', n: '♞', p: '♟' }
+        };
+
+        const PIECE_AR_NAMES = {
+            k: 'الملك', q: 'الوزير', r: 'القلعة', b: 'الفيل', n: 'الحصان', p: 'البيدق'
+        };
+
+        const PIECE_VALUES = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 100 };
+
+        let chessBoardState = [];
+        let chessTurn = 'w';
+        let chessMode = 'ai'; // 'ai' أو 'pvp'
+        let selectedSquare = null;
+        let legalMovesForSelected = [];
+        let chessHistory = [];
+        let capturedPieces = { w: [], b: [] };
+        let chessGameOver = false;
+        let aiTimer = null;
+
+        function createInitialChessBoard() {
+            const backRank = ['r', 'n', 'b', 'q', 'k', 'b', 'n', 'r'];
+            const board = Array.from({ length: 8 }, () => Array(8).fill(null));
+            for (let c = 0; c < 8; c++) {
+                board[0][c] = { color: 'b', type: backRank[c] };
+                board[1][c] = { color: 'b', type: 'p' };
+                board[6][c] = { color: 'w', type: 'p' };
+                board[7][c] = { color: 'w', type: backRank[c] };
+            }
+            return board;
+        }
+
+        function initChessBoard() {
+            if (aiTimer) clearTimeout(aiTimer);
+            chessBoardState = createInitialChessBoard();
+            chessTurn = 'w';
+            selectedSquare = null;
+            legalMovesForSelected = [];
+            chessHistory = [];
+            capturedPieces = { w: [], b: [] };
+            chessGameOver = false;
+            renderChessBoard();
+            updateChessUI();
+        }
+
+        window.resetChessGame = function() {
+            initChessBoard();
+            showToast('بدأت جولة شطرنج جديدة! ♟️', 'info');
+        };
+
+        window.setChessGameMode = function(mode) {
+            chessMode = mode;
+            const aiBtn = document.getElementById('mode-ai-btn');
+            const pvpBtn = document.getElementById('mode-pvp-btn');
+            if (mode === 'ai') {
+                aiBtn.className = 'flex-1 md:flex-initial px-3.5 py-2 rounded-xl text-xs font-extrabold bg-brandBlue text-white shadow cursor-pointer transition-all';
+                pvpBtn.className = 'flex-1 md:flex-initial px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-[#070B19] text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700 cursor-pointer transition-all';
+            } else {
+                pvpBtn.className = 'flex-1 md:flex-initial px-3.5 py-2 rounded-xl text-xs font-extrabold bg-brandBlue text-white shadow cursor-pointer transition-all';
+                aiBtn.className = 'flex-1 md:flex-initial px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-[#070B19] text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700 cursor-pointer transition-all';
+            }
+            initChessBoard();
+            showToast(mode === 'ai' ? 'تم التبديل للعب ضد بوت تِكّة ذكاء 🤖' : 'تم التبديل لوضع لاعبين 👥', 'info');
+        };
+
+        function inBounds(r, c) {
+            return r >= 0 && r < 8 && c >= 0 && c < 8;
+        }
+
+        function getPseudoLegalMoves(board, r, c) {
+            const piece = board[r][c];
+            if (!piece) return [];
+            const moves = [];
+            const { color, type } = piece;
+            const enemy = color === 'w' ? 'b' : 'w';
+
+            const addRayMoves = (dirs) => {
+                for (const [dr, dc] of dirs) {
+                    let nr = r + dr;
+                    let nc = c + dc;
+                    while (inBounds(nr, nc)) {
+                        const target = board[nr][nc];
+                        if (!target) {
+                            moves.push({ r: nr, c: nc, capture: false });
+                        } else {
+                            if (target.color === enemy) {
+                                moves.push({ r: nr, c: nc, capture: true });
+                            }
+                            break;
+                        }
+                        nr += dr;
+                        nc += dc;
+                    }
+                }
+            };
+
+            if (type === 'p') {
+                const dir = color === 'w' ? -1 : 1;
+                const startRow = color === 'w' ? 6 : 1;
+                if (inBounds(r + dir, c) && !board[r + dir][c]) {
+                    moves.push({ r: r + dir, c, capture: false });
+                    if (r === startRow && !board[r + dir * 2][c]) {
+                        moves.push({ r: r + dir * 2, c, capture: false });
+                    }
+                }
+                for (const dc of [-1, 1]) {
+                    const nc = c + dc;
+                    const nr = r + dir;
+                    if (inBounds(nr, nc) && board[nr][nc] && board[nr][nc].color === enemy) {
+                        moves.push({ r: nr, c: nc, capture: true });
+                    }
+                }
+            } else if (type === 'n') {
+                const jumps = [
+                    [-2, -1], [-2, 1], [-1, -2], [-1, 2],
+                    [1, -2], [1, 2], [2, -1], [2, 1]
+                ];
+                for (const [dr, dc] of jumps) {
+                    const nr = r + dr;
+                    const nc = c + dc;
+                    if (inBounds(nr, nc)) {
+                        const target = board[nr][nc];
+                        if (!target || target.color === enemy) {
+                            moves.push({ r: nr, c: nc, capture: Boolean(target) });
+                        }
+                    }
+                }
+            } else if (type === 'b') {
+                addRayMoves([[-1, -1], [-1, 1], [1, -1], [1, 1]]);
+            } else if (type === 'r') {
+                addRayMoves([[-1, 0], [1, 0], [0, -1], [0, 1]]);
+            } else if (type === 'q') {
+                addRayMoves([
+                    [-1, -1], [-1, 1], [1, -1], [1, 1],
+                    [-1, 0], [1, 0], [0, -1], [0, 1]
+                ]);
+            } else if (type === 'k') {
+                for (let dr = -1; dr <= 1; dr++) {
+                    for (let dc = -1; dc <= 1; dc++) {
+                        if (dr === 0 && dc === 0) continue;
+                        const nr = r + dr;
+                        const nc = c + dc;
+                        if (inBounds(nr, nc)) {
+                            const target = board[nr][nc];
+                            if (!target || target.color === enemy) {
+                                moves.push({ r: nr, c: nc, capture: Boolean(target) });
+                            }
+                        }
+                    }
+                }
+            }
+            return moves;
+        }
+
+        function formatCoord(r, c) {
+            const files = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'];
+            const ranks = ['8', '7', '6', '5', '4', '3', '2', '1'];
+            return `${files[c]}${ranks[r]}`;
+        }
+
+        function executeMove(fromR, fromC, toR, toC) {
+            const movingPiece = chessBoardState[fromR][fromC];
+            if (!movingPiece) return;
+            const capturedTarget = chessBoardState[toR][toC];
+
+            chessHistory.push({
+                boardSnapshot: chessBoardState.map(row => row.map(cell => cell ? { ...cell } : null)),
+                turn: chessTurn,
+                capturedSnapshot: { w: [...capturedPieces.w], b: [...capturedPieces.b] },
+                gameOver: chessGameOver,
+                moveLabel: `${PIECE_SYMBOLS[movingPiece.color][movingPiece.type]} ${PIECE_AR_NAMES[movingPiece.type]} (${formatCoord(fromR, fromC)} → ${formatCoord(toR, toC)})${capturedTarget ? ' ⚔️' : ''}`
+            });
+
+            if (capturedTarget) {
+                capturedPieces[movingPiece.color].push(PIECE_SYMBOLS[capturedTarget.color][capturedTarget.type]);
+            }
+
+            chessBoardState[toR][toC] = { ...movingPiece };
+            chessBoardState[fromR][fromC] = null;
+
+            if (movingPiece.type === 'p' && (toR === 0 || toR === 7)) {
+                chessBoardState[toR][toC].type = 'q';
+            }
+
+            if (capturedTarget && capturedTarget.type === 'k') {
+                chessGameOver = true;
+                selectedSquare = null;
+                legalMovesForSelected = [];
+                renderChessBoard();
+                updateChessUI(movingPiece.color === 'w' ? '🏆 مبروك! الأبيض فاز بالجولة!' : '🤖 الأسود (تِكّة ذكاء) فاز بالجولة!');
+                showToast(movingPiece.color === 'w' ? 'كش ملك وأسر! فزت بالجولة 🏆' : 'فاز الذكاء الاصطناعي بهذه الجولة!', movingPiece.color === 'w' ? 'success' : 'info');
+                return;
+            }
+
+            chessTurn = chessTurn === 'w' ? 'b' : 'w';
+            selectedSquare = null;
+            legalMovesForSelected = [];
+            renderChessBoard();
+            updateChessUI();
+
+            if (!chessGameOver && chessMode === 'ai' && chessTurn === 'b') {
+                aiTimer = setTimeout(makeAIMove, 450);
+            }
+        }
+
+        function makeAIMove() {
+            if (chessGameOver || chessTurn !== 'b') return;
+            const candidateMoves = [];
+
+            for (let r = 0; r < 8; r++) {
+                for (let c = 0; c < 8; c++) {
+                    const piece = chessBoardState[r][c];
+                    if (piece && piece.color === 'b') {
+                        const moves = getPseudoLegalMoves(chessBoardState, r, c);
+                        for (const m of moves) {
+                            const target = chessBoardState[m.r][m.c];
+                            let score = Math.random() * 1.4;
+                            if (target) {
+                                score += (PIECE_VALUES[target.type] || 1) * 10;
+                            }
+                            const centerDist = Math.abs(3.5 - m.r) + Math.abs(3.5 - m.c);
+                            score += (7 - centerDist) * 0.35;
+                            candidateMoves.push({ fromR: r, fromC: c, toR: m.r, toC: m.c, score });
+                        }
+                    }
+                }
+            }
+
+            if (candidateMoves.length === 0) {
+                chessGameOver = true;
+                updateChessUI('🎉 لا توجد حركات للأسود — فوز الأبيض!');
+                return;
+            }
+
+            candidateMoves.sort((a, b) => b.score - a.score);
+            const topPool = candidateMoves.slice(0, Math.min(3, candidateMoves.length));
+            const chosen = topPool[Math.floor(Math.random() * topPool.length)];
+            executeMove(chosen.fromR, chosen.fromC, chosen.toR, chosen.toC);
+        }
+
+        window.undoChessMove = function() {
+            if (aiTimer) clearTimeout(aiTimer);
+            if (chessHistory.length === 0) {
+                showToast('لا توجد نقلات للتراجع عنها.', 'info');
+                return;
+            }
+
+            const steps = (chessMode === 'ai' && chessHistory.length >= 2 && chessTurn === 'w') ? 2 : 1;
+            let lastState = null;
+            for (let i = 0; i < steps; i++) {
+                lastState = chessHistory.pop();
+            }
+
+            if (lastState) {
+                chessBoardState = lastState.boardSnapshot.map(row => row.map(cell => cell ? { ...cell } : null));
+                chessTurn = lastState.turn;
+                capturedPieces = { w: [...lastState.capturedSnapshot.w], b: [...lastState.capturedSnapshot.b] };
+                chessGameOver = false;
+                selectedSquare = null;
+                legalMovesForSelected = [];
+                renderChessBoard();
+                updateChessUI();
+                showToast('تم التراجع عن النقلة ↩', 'info');
+            }
+        };
+
+        function handleSquareClick(r, c) {
+            if (chessGameOver) return;
+            if (chessMode === 'ai' && chessTurn === 'b') return;
+
+            if (selectedSquare) {
+                const matchedMove = legalMovesForSelected.find(m => m.r === r && m.c === c);
+                if (matchedMove) {
+                    executeMove(selectedSquare.r, selectedSquare.c, r, c);
+                    return;
+                }
+            }
+
+            const clickedPiece = chessBoardState[r][c];
+            if (clickedPiece && clickedPiece.color === chessTurn) {
+                selectedSquare = { r, c };
+                legalMovesForSelected = getPseudoLegalMoves(chessBoardState, r, c);
+                renderChessBoard();
+            } else {
+                selectedSquare = null;
+                legalMovesForSelected = [];
+                renderChessBoard();
+            }
+        }
+
+        function renderChessBoard() {
+            const boardEl = document.getElementById('chess-board');
+            if (!boardEl) return;
+            boardEl.innerHTML = '';
+
+            for (let r = 0; r < 8; r++) {
+                for (let c = 0; c < 8; c++) {
+                    const isLight = (r + c) % 2 === 0;
+                    const cellBtn = document.createElement('button');
+                    cellBtn.type = 'button';
+
+                    const isSelected = selectedSquare && selectedSquare.r === r && selectedSquare.c === c;
+                    const legalMove = legalMovesForSelected.find(m => m.r === r && m.c === c);
+
+                    let bgClass = isLight
+                        ? 'bg-amber-100 dark:bg-slate-300 text-slate-900'
+                        : 'bg-brandBlue/80 dark:bg-brandBlue text-white';
+
+                    if (isSelected) {
+                        bgClass = 'bg-brandGold text-slate-950 ring-2 ring-inset ring-white';
+                    } else if (legalMove && legalMove.capture) {
+                        bgClass = 'bg-red-500/80 text-white';
+                    }
+
+                    cellBtn.className = `relative flex items-center justify-center text-2xl sm:text-3xl font-bold transition-colors cursor-pointer focus:outline-none ${bgClass}`;
+                    cellBtn.addEventListener('click', () => handleSquareClick(r, c));
+
+                    const piece = chessBoardState[r][c];
+                    if (piece) {
+                        const symbolSpan = document.createElement('span');
+                        symbolSpan.textContent = PIECE_SYMBOLS[piece.color][piece.type];
+                        symbolSpan.className = piece.color === 'w'
+                            ? 'drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)]'
+                            : 'text-slate-950 dark:text-slate-950 drop-shadow-[0_1px_1px_rgba(255,255,255,0.45)]';
+                        cellBtn.appendChild(symbolSpan);
+                    }
+
+                    if (legalMove && !piece) {
+                        const dot = document.createElement('span');
+                        dot.className = 'w-3 h-3 rounded-full bg-emerald-500/90 ring-2 ring-white/80 pointer-events-none';
+                        cellBtn.appendChild(dot);
+                    }
+
+                    boardEl.appendChild(cellBtn);
+                }
+            }
+        }
+
+        function updateChessUI(overrideStatusText = '') {
+            const turnBadge = document.getElementById('chess-turn-badge');
+            const capturedInfo = document.getElementById('chess-captured-info');
+            const logEl = document.getElementById('chess-moves-log');
+
+            if (turnBadge) {
+                if (overrideStatusText) {
+                    turnBadge.textContent = overrideStatusText;
+                } else if (chessTurn === 'w') {
+                    turnBadge.textContent = '⚪ دور الأبيض (أنت)';
+                } else {
+                    turnBadge.textContent = chessMode === 'ai' ? '🤖 يفكر الذكاء الاصطناعي...' : '⚫ دور الأسود';
+                }
+            }
+
+            if (capturedInfo) {
+                const wCap = capturedPieces.w.join(' ') || '—';
+                const bCap = capturedPieces.b.join(' ') || '—';
+                capturedInfo.textContent = `أخذ الأبيض: ${wCap} | أخذ الأسود: ${bCap}`;
+            }
+
+            if (logEl) {
+                if (chessHistory.length === 0) {
+                    logEl.innerHTML = `<p class="text-slate-400 dark:text-slate-500 text-center py-10">لم تبدأ النقلات بعد — حرّك قطعة بيضاء للبدء!</p>`;
+                } else {
+                    logEl.innerHTML = chessHistory.map((item, idx) => `
+                        <div class="flex items-center justify-between bg-white dark:bg-brandCard px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800">
+                            <span class="text-slate-400">#${idx + 1}</span>
+                            <span>${item.moveLabel}</span>
+                        </div>
+                    `).reverse().join('');
+                }
+            }
+        }
+
+        // =========================================================
+        // لعبة إصلاح الأخطاء البرمجية (5 لغات برمجة: JS, Python, HTML/CSS, C++, Java)
+        // =========================================================
+        const DEBUG_LEVELS_BY_LANG = {
+            javascript: [
+                {
+                    fileName: 'calculator.js',
+                    lang: 'JavaScript',
+                    title: 'دالة جمع رقمين لا تعيد الناتج',
+                    desc: 'عند استدعاء الدالة addNumbers(5, 3) يظهر undefined. أين الخطأ؟',
+                    hint: 'تأكد من أن الدالة تُرجع (return) نتيجة الجمع بدلاً من طباعتها فقط أو نسيان return.',
+                    code: `function addNumbers(a, b) {\n  let sum = a + b;\n  // TODO: return the result\n}\n\nconsole.log(addNumbers(5, 3));`,
+                    options: [
+                        { label: 'إضافة return sum; داخل الدالة', correct: true, output: '> 8  [Passed! Bug fixed successfully]' },
+                        { label: 'تغيير let إلى const في السطر الأول', correct: false, output: '> undefined  [Still broken: missing return]' },
+                        { label: 'حذف المعامل b من الدالة', correct: false, output: '> NaN  [Error: b is missing]' }
+                    ],
+                    explanation: 'إضافة return sum; تجعل الدالة تُرجع القيمة 8 لمن استدعاها.'
+                },
+                {
+                    fileName: 'score_calc.js',
+                    lang: 'JavaScript',
+                    title: 'خطأ جمع نص مع رقم (String Concatenation)',
+                    desc: 'بدلاً من جمع 10 + 5 ليصبح 15، طبع البرنامج "105" لأن أحدهما نص!',
+                    hint: 'حوّل القيمة النصية إلى رقم باستخدام Number() قبل عملية الجمع.',
+                    code: `let points = "10";\nlet bonus = 5;\nlet total = points + bonus;\nconsole.log(total);`,
+                    options: [
+                        { label: 'تحويل points إلى رقم: Number(points) + bonus', correct: true, output: '> 15  [Numeric addition fixed]' },
+                        { label: 'وضع bonus بين علامتي تنصيص "5"', correct: false, output: '> "105"  [Still concatenating strings]' },
+                        { label: 'ضرب points في 0 قبل الجمع', correct: false, output: '> 5  [Wrong math result]' }
+                    ],
+                    explanation: 'تحويل "10" إلى رقم عبر Number(points) يجعل الناتج 15 بدلاً من دمج النصوص.'
+                }
+            ],
+            python: [
+                {
+                    fileName: 'login_check.py',
+                    lang: 'Python',
+                    title: 'خطأ في مقارنة القيم داخل شرط if',
+                    desc: 'المبرمج استخدم علامة يساوي واحدة (=) بدلاً من المقارنة (==) داخل شرط التحقق.',
+                    hint: 'علامة (=) تُستخدم للإسناد، بينما علامة (==) تُستخدم للمقارنة بين قيمتين.',
+                    code: `password = "23102012"\nif password = "23102012":\n    print("Access Granted")\nelse:\n    print("Wrong Password")`,
+                    options: [
+                        { label: 'استبدال = بـ == داخل شرط if', correct: true, output: '> Access Granted  [Comparison fixed]' },
+                        { label: 'إزالة علامات التنصيص عن 23102012', correct: false, output: '> TypeError: invalid comparison' },
+                        { label: 'حذف جملة else بالكامل', correct: false, output: '> SyntaxError: invalid syntax' }
+                    ],
+                    explanation: 'في بايثون، المقارنة داخل جملة if تحتاج إلى ==.'
+                },
+                {
+                    fileName: 'greet_user.py',
+                    lang: 'Python',
+                    title: 'خطأ المسافة البادئة (IndentationError)',
+                    desc: 'جملة print داخل الدالة غير مزاحة للداخل بشكل صحيح في بايثون.',
+                    hint: 'في بايثون يجب إزاحة الأوامر التابعة للدالة (4 مسافات عادةً).',
+                    code: `def say_hello(name):\nprint("Hello, " + name)\n\nsay_hello("Ibrahim")`,
+                    options: [
+                        { label: 'إزاحة print("Hello, " + name) للداخل بـ 4 مسافات', correct: true, output: '> Hello, Ibrahim  [Indentation fixed]' },
+                        { label: 'حذف الأقواس من حول ("Hello, " + name)', correct: false, output: '> SyntaxError: Missing parentheses' },
+                        { label: 'استبدال def بـ function', correct: false, output: '> SyntaxError: invalid syntax' }
+                    ],
+                    explanation: 'بايثون تعتمد على المسافة البادئة (Indentation) لتحديد نطاق الكود داخل الدالة.'
+                }
+            ],
+            html: [
+                {
+                    fileName: 'index.html',
+                    lang: 'HTML / CSS',
+                    title: 'وسم الصورة غير مغلق وبدون بديل نصي',
+                    desc: 'عنصر الصورة يحتوي على سمة خاطئة src_link بدلاً من src.',
+                    hint: 'السمة الصحيحة لتحديد مسار الصورة في وسم <img> هي src.',
+                    code: `<img src_link="bulb-logo.png" alt="Smart Flick Bulb">`,
+                    options: [
+                        { label: 'تصحيح السمة إلى src="bulb-logo.png"', correct: true, output: '> Rendered <img src="bulb-logo.png" alt="Smart Flick Bulb">  [Valid HTML]' },
+                        { label: 'تغيير اسم الوسم إلى <picture_box>', correct: false, output: '> Unrecognized HTML element' },
+                        { label: 'حذف سمة alt بالكامل', correct: false, output: '> Warning: Missing alt attribute' }
+                    ],
+                    explanation: 'استخدام src الصحيح يتيح للمتصفح تحميل وعرض الصورة بنجاح.'
+                },
+                {
+                    fileName: 'style.css',
+                    lang: 'HTML / CSS',
+                    title: 'خاصية لون النص مكتوبة بشكل خاطئ',
+                    desc: 'القاعدة CSS لا تغيّر لون النص لأن الخاصية مكتوبة text-color بدلاً من color.',
+                    hint: 'خاصية لون الخط في CSS هي color وليس text-color.',
+                    code: `.card-title {\n  text-color: #00C8FF;\n  font-weight: bold;\n}`,
+                    options: [
+                        { label: 'تغيير text-color إلى color: #00C8FF;', correct: true, output: '> Applied color: #00C8FF to .card-title  [CSS valid]' },
+                        { label: 'إزالة النقطة قبل card-title', correct: false, output: '> Selector mismatch: card-title tag not found' },
+                        { label: 'حذف الفاصلة المنقوطة ; بعد #00C8FF', correct: false, output: '> CSS Parse Warning' }
+                    ],
+                    explanation: 'الخاصية القياسية للون الخط في CSS هي color.'
+                }
+            ],
+            cpp: [
+                {
+                    fileName: 'main.cpp',
+                    lang: 'C++',
+                    title: 'نسيان الفاصلة المنقوطة (Semicolon)',
+                    desc: 'المترجم (Compiler) يعترض بسبب عدم إنهاء سطر الطباعة بفاصلة منقوطة (;).',
+                    hint: 'كل عبارة برمجية في C++ يجب أن تنتهي بـ (;).',
+                    code: `#include <iostream>\nusing namespace std;\n\nint main() {\n  cout << "Smart Flick Chess"\n  return 0;\n}`,
+                    options: [
+                        { label: 'إضافة ; في نهاية سطر cout << "Smart Flick Chess";', correct: true, output: '> Smart Flick Chess  [Compiled & exited with code 0]' },
+                        { label: 'تغيير int main() إلى void main()', correct: false, output: '> Warning: non-standard main signature' },
+                        { label: 'حذف return 0;', correct: false, output: '> Missing return statement in main' }
+                    ],
+                    explanation: 'إضافة ; في نهاية الجملة يحل خطأ الصياغة في C++.'
+                },
+                {
+                    fileName: 'sum.cpp',
+                    lang: 'C++',
+                    title: 'اتجاه أسهم الإخراج مع cout خاطئ',
+                    desc: 'تم استخدام >> بدلاً من << مع cout لطباعة النتيجة.',
+                    hint: 'مع cout نستخدم سهمين لليسار (<<).',
+                    code: `#include <iostream>\nusing namespace std;\n\nint main() {\n  int x = 23;\n  cout >> x << endl;\n  return 0;\n}`,
+                    options: [
+                        { label: 'تغيير >> إلى << في cout << x << endl;', correct: true, output: '> 23  [Output stream fixed]' },
+                        { label: 'تعريف x كـ string بدلاً من int', correct: false, output: '> Stream operator error remains' },
+                        { label: 'حذف using namespace std;', correct: false, output: '> Error: cout was not declared in this scope' }
+                    ],
+                    explanation: 'عامل الإدخال للمجرى مع cout هو <<.'
+                }
+            ],
+            java: [
+                {
+                    fileName: 'Main.java',
+                    lang: 'Java',
+                    title: 'خطأ في كتابة دالة الطباعة System.out.println',
+                    desc: 'تمت كتابة System.out.printl بدلاً من println.',
+                    hint: 'اسم الدالة الصحيح لطباعة سطر جديد هو println.',
+                    code: `public class Main {\n  public static void main(String[] args) {\n    System.out.printl("Ibrahim Mahmoud");\n  }\n}`,
+                    options: [
+                        { label: 'تصحيح printl إلى println', correct: true, output: '> Ibrahim Mahmoud  [JVM exited normally]' },
+                        { label: 'تغيير String[] args إلى int[] args', correct: false, output: '> Error: Main method not found' },
+                        { label: 'حذف كلمة public من class Main', correct: false, output: '> Compilation error in entry point' }
+                    ],
+                    explanation: 'تصحيح اسم الدالة إلى println يجعل الكود يترجم ويعمل بنجاح.'
+                },
+                {
+                    fileName: 'AgeCheck.java',
+                    lang: 'Java',
+                    title: 'نوع بيانات المتغير غير مطابق للقيمة',
+                    desc: 'المتغير age معرّف كـ int لكن القيمة المعطاة نصية "14".',
+                    hint: 'إما أن تجعل القيمة رقماً صحيحاً (14) أو تغير نوع المتغير إلى String.',
+                    code: `public class AgeCheck {\n  public static void main(String[] args) {\n    int age = "14";\n    System.out.println(age);\n  }\n}`,
+                    options: [
+                        { label: 'جعل القيمة رقماً صحيحاً: int age = 14;', correct: true, output: '> 14  [Type mismatch resolved]' },
+                        { label: 'وضع علامات تنصيص حول int', correct: false, output: '> SyntaxError: invalid type' },
+                        { label: 'حذف System.out.println(age);', correct: false, output: '> Unused variable age; output missing' }
+                    ],
+                    explanation: 'متغير من نوع int يقبل أعداداً صحيحة مثل 14 بدون علامات تنصيص.'
+                }
+            ]
+        };
+
+        let selectedDebugLang = 'javascript';
+        let debugCurrentIdx = 0;
+        let debugScore = 0;
+        let debugLives = 3;
+        let debugLevelSolved = false;
+
+        function getCurrentDebugLevels() {
+            return DEBUG_LEVELS_BY_LANG[selectedDebugLang] || DEBUG_LEVELS_BY_LANG.javascript;
+        }
+
+        function updateDebugLangButtonsUI() {
+            document.querySelectorAll('.debug-lang-btn').forEach(btn => {
+                const isActive = btn.getAttribute('data-lang') === selectedDebugLang;
+                if (isActive) {
+                    btn.className = 'debug-lang-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-brandBlue text-white shadow cursor-pointer transition-all';
+                } else {
+                    btn.className = 'debug-lang-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-[#070B19] text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700 cursor-pointer transition-all';
+                }
+            });
+        }
+
+        window.setDebugLanguage = function(langKey) {
+            if (!DEBUG_LEVELS_BY_LANG[langKey]) return;
+            selectedDebugLang = langKey;
+            debugCurrentIdx = 0;
+            debugLevelSolved = false;
+            updateDebugLangButtonsUI();
+            renderDebugLevel();
+            showToast(`تم اختيار لغة ${getCurrentDebugLevels()[0].lang} 💻`, 'info');
+        };
+
+        function initDebugGame() {
+            selectedDebugLang = 'javascript';
+            debugCurrentIdx = 0;
+            debugScore = 0;
+            debugLives = 3;
+            debugLevelSolved = false;
+            updateDebugLangButtonsUI();
+            renderDebugLevel();
+        }
+
+        window.resetDebugGame = function() {
+            debugCurrentIdx = 0;
+            debugScore = 0;
+            debugLives = 3;
+            debugLevelSolved = false;
+            renderDebugLevel();
+            showToast('تمت إعادة لعبة إصلاح الأخطاء البرمجية 💻', 'info');
+        };
+
+        window.showBugHint = function() {
+            const levels = getCurrentDebugLevels();
+            const level = levels[debugCurrentIdx];
+            const hintBox = document.getElementById('bug-hint-box');
+            if (!level || !hintBox) return;
+            hintBox.textContent = '💡 تلميح: ' + level.hint;
+            hintBox.classList.remove('hidden');
+        };
+
+        function renderDebugLevel() {
+            const levels = getCurrentDebugLevels();
+            const level = levels[debugCurrentIdx];
+            const levelBadge = document.getElementById('bug-level-badge');
+            const scoreBadge = document.getElementById('bug-score-badge');
+            const livesBadge = document.getElementById('bug-lives-badge');
+            const fileEl = document.getElementById('bug-filename');
+            const langEl = document.getElementById('bug-lang-tag');
+            const codeEl = document.getElementById('bug-code-display');
+            const titleEl = document.getElementById('bug-challenge-title');
+            const descEl = document.getElementById('bug-challenge-desc');
+            const optionsEl = document.getElementById('bug-options-list');
+            const consoleEl = document.getElementById('bug-console-output');
+            const hintBox = document.getElementById('bug-hint-box');
+            const nextBtn = document.getElementById('bug-next-btn');
+
+            if (!level) return;
+
+            debugLevelSolved = false;
+            if (levelBadge) levelBadge.textContent = `المرحلة ${debugCurrentIdx + 1} / ${levels.length}`;
+            if (scoreBadge) scoreBadge.textContent = `⭐ النقاط: ${debugScore}`;
+            if (livesBadge) livesBadge.textContent = '❤️'.repeat(Math.max(0, debugLives)) || '💔';
+            if (fileEl) fileEl.textContent = level.fileName;
+            if (langEl) langEl.textContent = level.lang;
+            if (codeEl) codeEl.textContent = level.code;
+            if (titleEl) titleEl.textContent = level.title;
+            if (descEl) descEl.textContent = level.desc;
+            if (hintBox) hintBox.classList.add('hidden');
+            if (nextBtn) nextBtn.classList.add('hidden');
+            if (consoleEl) consoleEl.innerHTML = `<span class="text-slate-500">// Console Output (${level.lang}): Select the right fix below...</span>`;
+
+            if (optionsEl) {
+                optionsEl.innerHTML = level.options.map((opt, i) => `
+                    <button type="button" onclick="selectDebugOption(${i})"
+                        class="w-full text-right p-3.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-brandCard hover:border-brandCyan text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-200 transition-all cursor-pointer">
+                        ${escapeHTML(opt.label)}
+                    </button>
+                `).join('');
+            }
+        }
+
+        window.selectDebugOption = function(optIndex) {
+            if (debugLevelSolved || debugLives <= 0) return;
+            const levels = getCurrentDebugLevels();
+            const level = levels[debugCurrentIdx];
+            const chosen = level.options[optIndex];
+            const consoleEl = document.getElementById('bug-console-output');
+            const scoreBadge = document.getElementById('bug-score-badge');
+            const livesBadge = document.getElementById('bug-lives-badge');
+            const nextBtn = document.getElementById('bug-next-btn');
+            const optionBtns = document.querySelectorAll('#bug-options-list button');
+
+            if (!chosen) return;
+
+            if (chosen.correct) {
+                debugLevelSolved = true;
+                debugScore += 20;
+                if (scoreBadge) scoreBadge.textContent = `⭐ النقاط: ${debugScore}`;
+                if (optionBtns[optIndex]) {
+                    optionBtns[optIndex].classList.remove('border-slate-200', 'dark:border-slate-700');
+                    optionBtns[optIndex].classList.add('border-emerald-500', 'bg-emerald-500/15', 'text-emerald-700', 'dark:text-emerald-300');
+                }
+                if (consoleEl) {
+                    consoleEl.innerHTML = `<div class="text-emerald-400 font-bold">${escapeHTML(chosen.output)}</div><div class="text-slate-300 mt-1 font-cairo text-xs">${escapeHTML(level.explanation)}</div>`;
+                }
+                showToast('أحسنت! تم إصلاح الخطأ البرمجي بنجاح (+20 نقطة) 🎉', 'success');
+
+                if (debugCurrentIdx < levels.length - 1) {
+                    if (nextBtn) nextBtn.classList.remove('hidden');
+                } else {
+                    if (consoleEl) {
+                        consoleEl.innerHTML += `<div class="text-amber-400 font-bold mt-2 font-cairo">🏆 رائع! أنهيت تحديات لغة ${level.lang} ومجموع نقاطك ${debugScore}!</div>`;
+                    }
+                    showToast(`بطل برمجة! أنهيت تحديات ${level.lang} بنجاح 🏆`, 'success');
+                }
+            } else {
+                debugLives = Math.max(0, debugLives - 1);
+                if (livesBadge) livesBadge.textContent = '❤️'.repeat(debugLives) || '💔';
+                if (optionBtns[optIndex]) {
+                    optionBtns[optIndex].classList.add('border-red-500', 'bg-red-500/15', 'text-red-600', 'dark:text-red-400');
+                }
+                if (consoleEl) {
+                    consoleEl.innerHTML = `<div class="text-red-400 font-bold">${escapeHTML(chosen.output)}</div><div class="text-slate-400 mt-1 font-cairo text-xs">حاول مرة أخرى أو اضغط على "تلميح برمجي".</div>`;
+                }
+
+                if (debugLives === 0) {
+                    showToast('انتهت المحاولات! اضغط على "إعادة اللعبة" للمحاولة من جديد.', 'error');
+                } else {
+                    showToast('هذا الإصلاح لم يحل الخطأ، جرّب خياراً آخر!', 'error');
+                }
+            }
+        };
+
+        window.nextDebugLevel = function() {
+            const levels = getCurrentDebugLevels();
+            if (debugCurrentIdx < levels.length - 1) {
+                debugCurrentIdx++;
+                renderDebugLevel();
+            }
+        };
+    </script>
+</body>
+</html>
